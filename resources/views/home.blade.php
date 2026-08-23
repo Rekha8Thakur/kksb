@@ -509,7 +509,7 @@
                             <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
                                 <div class="space-y-2">
                                     <h3 class="text-[16px] font-bold text-[#111111] tracking-tight leading-snug group-hover:text-[#FF6A00] transition-colors duration-300">{{ $service->title }}</h3>
-                                    <p class="text-[12px] text-[#666666] leading-relaxed font-light line-clamp-3">
+                                    <p class="text-[12px] text-[#666666] leading-relaxed font-light">
                                         {{ $service->short_description }}
                                     </p>
                                 </div>
@@ -796,7 +796,7 @@
                                             <div class="space-y-1 sm:space-y-2">
                                                 <span class="text-[9px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest block">{{ strtoupper($project->client ?: $project->title) }}</span>
                                                 <h3 class="text-sm sm:text-[20px] font-bold text-[#111111] tracking-tight leading-snug group-hover:text-black transition">{{ $project->title }}</h3>
-                                                <p class="text-[11px] sm:text-[13px] text-[#666666] leading-relaxed font-light line-clamp-4">
+                                                <p class="text-[11px] sm:text-[13px] text-[#666666] leading-relaxed font-light">
                                                     {{ $project->description }}
                                                 </p>
                                             </div>
@@ -869,7 +869,7 @@
                                     <div class="space-y-1 sm:space-y-2">
                                         <span class="text-[9px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest block">{{ strtoupper($project->client ?: $project->title) }}</span>
                                         <h3 class="text-sm sm:text-[20px] font-bold text-[#111111] tracking-tight leading-snug group-hover:text-black transition">{{ $project->title }}</h3>
-                                        <p class="text-[11px] sm:text-[13px] text-[#666666] leading-relaxed font-light line-clamp-4">
+                                        <p class="text-[11px] sm:text-[13px] text-[#666666] leading-relaxed font-light">
                                             {{ $project->description }}
                                         </p>
                                     </div>
