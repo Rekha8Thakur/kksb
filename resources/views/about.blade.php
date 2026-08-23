@@ -229,9 +229,9 @@
     <section class="py-12 lg:py-16 bg-white">
         <div class="max-w-7xl mx-auto px-6 lg:px-[90px] space-y-16">
             <div class="text-center space-y-4 max-w-xl mx-auto">
-                <span class="text-xs font-bold text-[#FF6A00] uppercase tracking-widest block">Behind The Camera</span>
+                <span class="text-xs font-bold text-[#FF6A00] uppercase tracking-widest block">Behind The Lens</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                    <span class="text-[#111111]">Behind the</span> <span class="text-gray-400">Scenes</span>
+                    <span class="text-[#111111]">Behind the</span> <span class="text-gray-400">Lens</span>
                 </h2>
                 <p class="text-sm text-gray-500">Snapshots of our dynamic outdoor shoots, editing table sessions, and team brainstorm sessions.</p>
             </div>
