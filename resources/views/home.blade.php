@@ -884,7 +884,7 @@
                 <!-- Feature Cards -->
                 <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                     <!-- Feature 1 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="100" data-parallax-speed="0.03">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden">
                         <!-- Giant watermark number -->
                         <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none font-heading">
                             01
@@ -900,7 +900,7 @@
                     </div>
 
                     <!-- Feature 2 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="200" data-parallax-speed="0.07">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden">
                         <!-- Giant watermark number -->
                         <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none font-heading">
                             02
@@ -916,7 +916,7 @@
                     </div>
 
                     <!-- Feature 3 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="300" data-parallax-speed="0.03">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden">
                         <!-- Giant watermark number -->
                         <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none font-heading">
                             03
@@ -932,7 +932,7 @@
                     </div>
 
                     <!-- Feature 4 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="400" data-parallax-speed="0.07">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden">
                         <!-- Giant watermark number -->
                         <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none font-heading">
                             04
