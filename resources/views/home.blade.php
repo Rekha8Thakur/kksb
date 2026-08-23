@@ -548,7 +548,7 @@
                 <!-- 6 Process Steps Premium Cards Grid (Single Row on Desktop) -->
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 xl:gap-5">
                     <!-- Step 1 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden">
                         <!-- Giant Step Number watermark -->
                         <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             01
@@ -569,7 +569,7 @@
                     </div>
 
                     <!-- Step 2 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden">
                         <!-- Giant Step Number watermark -->
                         <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             02
@@ -590,7 +590,7 @@
                     </div>
 
                     <!-- Step 3 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden">
                         <!-- Giant Step Number watermark -->
                         <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             03
@@ -611,7 +611,7 @@
                     </div>
 
                     <!-- Step 4 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden">
                         <!-- Giant Step Number watermark -->
                         <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             04
@@ -632,7 +632,7 @@
                     </div>
 
                     <!-- Step 5 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden">
                         <!-- Giant Step Number watermark -->
                         <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             05
@@ -653,7 +653,7 @@
                     </div>
 
                     <!-- Step 6 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="600">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden">
                         <!-- Giant Step Number watermark -->
                         <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             06
