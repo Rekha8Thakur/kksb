@@ -492,7 +492,7 @@
                 <!-- Services Single Row Layout (6 Cards Side-by-Side) -->
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-5">
                     <!-- Service 1: Social Media Management -->
-                    <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="50" data-parallax-speed="0.03">
+                    <a href="/services" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="50" data-parallax-speed="0.03">
                         <div class="relative overflow-hidden aspect-[4/3] bg-gray-100">
                             <img src="{{ asset('images/services/social-media-management.webp') }}" 
                                  alt="Social Media Management" 
@@ -509,15 +509,15 @@
                                     Engaging content that connects with your audience and builds your brand organically.
                                 </p>
                             </div>
-                            <a href="/services" class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
+                            <span class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
                                 <span>Learn More</span>
                                 <span class="group-hover/link:translate-x-1 transition-transform duration-200">→</span>
-                            </a>
+                            </span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Service 2: Video Production -->
-                    <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100" data-parallax-speed="0.07">
+                    <a href="/services" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100" data-parallax-speed="0.07">
                         <div class="relative overflow-hidden aspect-[4/3] bg-gray-100">
                             <img src="{{ asset('images/services/video-production.webp') }}" 
                                  alt="Video Production" 
@@ -534,15 +534,15 @@
                                     High-quality corporate videos, reels, and reels marketing commercials that tell your brand story.
                                 </p>
                             </div>
-                            <a href="/services" class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
+                            <span class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
                                 <span>Learn More</span>
                                 <span class="group-hover/link:translate-x-1 transition-transform duration-200">→</span>
-                            </a>
+                            </span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Service 3: Brand Strategy -->
-                    <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="150" data-parallax-speed="0.03">
+                    <a href="/services" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="150" data-parallax-speed="0.03">
                         <div class="relative overflow-hidden aspect-[4/3] bg-gray-100">
                             <img src="{{ asset('images/services/brand-strategy.webp') }}" 
                                  alt="Brand Strategy" 
@@ -559,15 +559,15 @@
                                     Research-driven messaging guides and brand guidelines designed for long-term growth.
                                 </p>
                             </div>
-                            <a href="/services" class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
+                            <span class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
                                 <span>Learn More</span>
                                 <span class="group-hover/link:translate-x-1 transition-transform duration-200">→</span>
-                            </a>
+                            </span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Service 4: Digital Campaigns -->
-                    <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200" data-parallax-speed="0.07">
+                    <a href="/services" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200" data-parallax-speed="0.07">
                         <div class="relative overflow-hidden aspect-[4/3] bg-gray-100">
                             <img src="{{ asset('images/services/digital-campaigns.webp') }}" 
                                  alt="Digital Campaigns" 
@@ -584,15 +584,15 @@
                                     Paid acquisition and ad strategy campaigns generating conversions and measurable ROI.
                                 </p>
                             </div>
-                            <a href="/services" class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
+                            <span class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
                                 <span>Learn More</span>
                                 <span class="group-hover/link:translate-x-1 transition-transform duration-200">→</span>
-                            </a>
+                            </span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Service 5: Influencer Marketing -->
-                    <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="250" data-parallax-speed="0.03">
+                    <a href="/services" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="250" data-parallax-speed="0.03">
                         <div class="relative overflow-hidden aspect-[4/3] bg-gray-100">
                             <img src="{{ asset('images/services/influencer-marketing.webp') }}" 
                                  alt="Influencer Marketing" 
@@ -609,15 +609,15 @@
                                     Curating, negotiating, and managing creative campaigns with matching regional creators.
                                 </p>
                             </div>
-                            <a href="/services" class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
+                            <span class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
                                 <span>Learn More</span>
                                 <span class="group-hover/link:translate-x-1 transition-transform duration-200">→</span>
-                            </a>
+                            </span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Service 6: Websites & Digital Presence -->
-                    <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300" data-parallax-speed="0.07">
+                    <a href="/services" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-[0_20px_40px_rgba(255,106,0,0.12)] hover:border-[#FF6A00] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300" data-parallax-speed="0.07">
                         <div class="relative overflow-hidden aspect-[4/3] bg-gray-100">
                             <img src="{{ asset('images/services/websites-digital-presence.png') }}" 
                                  alt="Websites & Digital Presence" 
@@ -634,12 +634,12 @@
                                     Designing and developing fast, mobile-friendly landing pages and custom websites.
                                 </p>
                             </div>
-                            <a href="/services" class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
+                            <span class="inline-flex items-center space-x-1 text-[12px] font-bold text-[#111111] group-hover:text-[#FF6A00] group-hover:underline group/link pt-1 transition-colors duration-300">
                                 <span>Learn More</span>
                                 <span class="group-hover/link:translate-x-1 transition-transform duration-200">→</span>
-                            </a>
+                            </span>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </section>
