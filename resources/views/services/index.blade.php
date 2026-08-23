@@ -153,97 +153,97 @@
                         <!-- 6 Steps Grid -->
                         <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4 pt-2">
                             <!-- Step 1 -->
-                            <div class="relative bg-[#FAFAFA] border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 hover:bg-[#111111] hover:border-[#111111] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden">
-                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none group-hover:text-white/15 transition-colors duration-300 font-heading">
+                            <div class="relative bg-white border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 transition-all duration-300 overflow-hidden">
+                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none font-heading">
                                     01
                                 </span>
-                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800 group-hover:scale-110 group-hover:bg-white group-hover:text-[#111111] transition-all duration-300">
+                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800">
                                     <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                                 </div>
-                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase group-hover:text-white transition-colors">
+                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase">
                                     Discover
                                 </h4>
-                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2 group-hover:text-zinc-300">
+                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2">
                                     We understand your business, goals and target audience.
                                 </p>
                             </div>
                             
                             <!-- Step 2 -->
-                            <div class="relative bg-[#FAFAFA] border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 hover:bg-[#111111] hover:border-[#111111] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden">
-                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none group-hover:text-white/15 transition-colors duration-300 font-heading">
+                            <div class="relative bg-white border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 transition-all duration-300 overflow-hidden">
+                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none font-heading">
                                     02
                                 </span>
-                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800 group-hover:scale-110 group-hover:bg-white group-hover:text-[#111111] transition-all duration-300">
+                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800">
                                     <i data-lucide="file-text" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                                 </div>
-                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase group-hover:text-white transition-colors">
+                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase">
                                     Research
                                 </h4>
-                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2 group-hover:text-zinc-300">
+                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2">
                                     In-depth research on your industry, audience and competitors.
                                 </p>
                             </div>
  
                             <!-- Step 3 -->
-                            <div class="relative bg-[#FAFAFA] border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 hover:bg-[#111111] hover:border-[#111111] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden">
-                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none group-hover:text-white/15 transition-colors duration-300 font-heading">
+                            <div class="relative bg-white border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 transition-all duration-300 overflow-hidden">
+                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none font-heading">
                                     03
                                 </span>
-                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800 group-hover:scale-110 group-hover:bg-white group-hover:text-[#111111] transition-all duration-300">
+                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800">
                                     <i data-lucide="target" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                                 </div>
-                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase group-hover:text-white transition-colors">
+                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase">
                                     Strategize
                                 </h4>
-                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2 group-hover:text-zinc-300">
+                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2">
                                     We create a customized strategy aligned with your objectives.
                                 </p>
                             </div>
  
                             <!-- Step 4 -->
-                            <div class="relative bg-[#FAFAFA] border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 hover:bg-[#111111] hover:border-[#111111] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden">
-                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none group-hover:text-white/15 transition-colors duration-300 font-heading">
+                            <div class="relative bg-white border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 transition-all duration-300 overflow-hidden">
+                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none font-heading">
                                     04
                                 </span>
-                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800 group-hover:scale-110 group-hover:bg-white group-hover:text-[#111111] transition-all duration-300">
+                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800">
                                     <i data-lucide="edit-3" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                                 </div>
-                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase group-hover:text-white transition-colors">
+                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase">
                                     Create
                                 </h4>
-                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2 group-hover:text-zinc-300">
+                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2">
                                     Our team produces high-quality content and creatives.
                                 </p>
                             </div>
  
                             <!-- Step 5 -->
-                            <div class="relative bg-[#FAFAFA] border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 hover:bg-[#111111] hover:border-[#111111] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden">
-                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none group-hover:text-white/15 transition-colors duration-300 font-heading">
+                            <div class="relative bg-white border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 transition-all duration-300 overflow-hidden">
+                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none font-heading">
                                     05
                                 </span>
-                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800 group-hover:scale-110 group-hover:bg-white group-hover:text-[#111111] transition-all duration-300">
+                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800">
                                     <i data-lucide="send" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                                 </div>
-                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase group-hover:text-white transition-colors">
+                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase">
                                     Publish
                                 </h4>
-                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2 group-hover:text-zinc-300">
+                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2">
                                     We launch across the right platforms at the right time.
                                 </p>
                             </div>
  
                             <!-- Step 6 -->
-                            <div class="relative bg-[#FAFAFA] border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 hover:bg-[#111111] hover:border-[#111111] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden">
-                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none group-hover:text-white/15 transition-colors duration-300 font-heading">
+                            <div class="relative bg-white border border-[#ECECEC] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 transition-all duration-300 overflow-hidden">
+                                <span class="absolute top-2 right-4 text-xl sm:text-3xl font-black text-gray-300 select-none pointer-events-none font-heading">
                                     06
                                 </span>
-                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800 group-hover:scale-110 group-hover:bg-white group-hover:text-[#111111] transition-all duration-300">
+                                <div class="w-10 h-10 mb-3 sm:w-12 sm:h-12 sm:mb-5 rounded-xl sm:rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-800">
                                     <i data-lucide="trending-up" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                                 </div>
-                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase group-hover:text-white transition-colors">
+                                <h4 class="text-xs sm:text-base font-extrabold text-[#111111] tracking-tight uppercase">
                                     Optimize
                                 </h4>
-                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2 group-hover:text-zinc-300">
+                                <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-2">
                                     We analyze, learn and optimize for maximum results.
                                 </p>
                             </div>

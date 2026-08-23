@@ -889,71 +889,67 @@
                 <!-- Feature Cards -->
                 <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                     <!-- Feature 1 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 hover:border-[#111111] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 group overflow-hidden" data-aos="fade-up" data-aos-delay="100" data-parallax-speed="0.03">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="100" data-parallax-speed="0.03">
                         <!-- Giant watermark number -->
-                        <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none font-heading">
                             01
                         </span>
                         <div class="space-y-2 sm:space-y-4 relative z-10">
                             <!-- Icon Container -->
-                            <div class="w-10 h-10 rounded-xl sm:w-14 sm:h-14 sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300">
-                                <i data-lucide="search" class="w-5 h-5 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:rotate-12"></i>
+                            <div class="w-10 h-10 rounded-xl sm:w-14 sm:h-14 sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00]">
+                                <i data-lucide="search" class="w-5 h-5 sm:w-7 sm:h-7"></i>
                             </div>
-                            <h3 class="text-xs sm:text-[18px] font-extrabold text-[#111111] group-hover:text-[#111111] transition-colors duration-300">Research Before Execution</h3>
+                            <h3 class="text-xs sm:text-[18px] font-extrabold text-[#111111]">Research Before Execution</h3>
                             <p class="text-[11px] sm:text-[13.5px] text-[#666666] leading-relaxed font-light">We understand your business, demographic and industry values before we sketch a layout.</p>
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
                     </div>
 
                     <!-- Feature 2 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 hover:border-[#111111] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 group overflow-hidden" data-aos="fade-up" data-aos-delay="200" data-parallax-speed="0.07">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="200" data-parallax-speed="0.07">
                         <!-- Giant watermark number -->
-                        <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none font-heading">
                             02
                         </span>
                         <div class="space-y-2 sm:space-y-4 relative z-10">
                             <!-- Icon Container -->
-                            <div class="w-10 h-10 rounded-xl sm:w-14 sm:h-14 sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300">
-                                <i data-lucide="clapperboard" class="w-5 h-5 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:rotate-12"></i>
+                            <div class="w-10 h-10 rounded-xl sm:w-14 sm:h-14 sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00]">
+                                <i data-lucide="clapperboard" class="w-5 h-5 sm:w-7 sm:h-7"></i>
                             </div>
-                            <h3 class="text-xs sm:text-[18px] font-extrabold text-[#111111] group-hover:text-[#111111] transition-colors duration-300">Strategy + Production</h3>
+                            <h3 class="text-xs sm:text-[18px] font-extrabold text-[#111111]">Strategy + Production</h3>
                             <p class="text-[11px] sm:text-[13.5px] text-[#666666] leading-relaxed font-light">From scriptboarding to high-end camera shoots and sound design — everything is executed under our roof.</p>
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
                     </div>
 
                     <!-- Feature 3 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 hover:border-[#111111] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 group overflow-hidden" data-aos="fade-up" data-aos-delay="300" data-parallax-speed="0.03">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="300" data-parallax-speed="0.03">
                         <!-- Giant watermark number -->
-                        <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none font-heading">
                             03
                         </span>
                         <div class="space-y-2 sm:space-y-4 relative z-10">
                             <!-- Icon Container -->
-                            <div class="w-10 h-10 rounded-xl sm:w-14 sm:h-14 sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300">
-                                <i data-lucide="map-pin" class="w-5 h-5 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:rotate-12"></i>
+                            <div class="w-10 h-10 rounded-xl sm:w-14 sm:h-14 sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00]">
+                                <i data-lucide="map-pin" class="w-5 h-5 sm:w-7 sm:h-7"></i>
                             </div>
-                            <h3 class="text-xs sm:text-[18px] font-extrabold text-[#111111] group-hover:text-[#111111] transition-colors duration-300">Regional Market Insights</h3>
+                            <h3 class="text-xs sm:text-[18px] font-extrabold text-[#111111]">Regional Market Insights</h3>
                             <p class="text-[11px] sm:text-[13.5px] text-[#666666] leading-relaxed font-light">We know Himachal Pradesh, its culture, and the purchase hooks that appeal to local regional audiences.</p>
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
                     </div>
 
                     <!-- Feature 4 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 hover:border-[#111111] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 group overflow-hidden" data-aos="fade-up" data-aos-delay="400" data-parallax-speed="0.07">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 transition-all duration-300 overflow-hidden" data-aos="fade-up" data-aos-delay="400" data-parallax-speed="0.07">
                         <!-- Giant watermark number -->
-                        <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-2xl sm:text-[56px] font-black text-gray-100/50 select-none pointer-events-none font-heading">
                             04
                         </span>
                         <div class="space-y-2 sm:space-y-4 relative z-10">
                             <!-- Icon Container -->
-                            <div class="w-10 h-10 rounded-xl sm:w-14 sm:h-14 sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300">
-                                <i data-lucide="trending-up" class="w-5 h-5 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:rotate-12"></i>
+                            <div class="w-10 h-10 rounded-xl sm:w-14 sm:h-14 sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00]">
+                                <i data-lucide="trending-up" class="w-5 h-5 sm:w-7 sm:h-7"></i>
                             </div>
-                            <h3 class="text-xs sm:text-[18px] font-extrabold text-[#111111] group-hover:text-[#111111] transition-colors duration-300">Creator + Agency Strategy</h3>
+                            <h3 class="text-xs sm:text-[18px] font-extrabold text-[#111111]">Creator + Agency Strategy</h3>
                             <p class="text-[11px] sm:text-[13.5px] text-[#666666] leading-relaxed font-light">Merging modern micro-influencer attention hooks with highly structured digital marketing frameworks.</p>
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
                     </div>
                 </div>
             </div>
