@@ -548,147 +548,129 @@
                 <!-- 6 Process Steps Premium Cards Grid (Single Row on Desktop) -->
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 xl:gap-5">
                     <!-- Step 1 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group overflow-hidden text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="100">
                         <!-- Giant Step Number watermark -->
-                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             01
                         </span>
                         
                         <!-- Circular Icon Container -->
-                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300 flex-shrink-0">
-                            <i data-lucide="search" class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:rotate-12"></i>
+                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] flex-shrink-0">
+                            <i data-lucide="search" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
                         
                         <!-- Text Content -->
-                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#111111] transition-colors duration-300 uppercase">
+                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight uppercase">
                             Discover
                         </h3>
                         <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-1.5 sm:mt-2 max-w-[160px] mx-auto">
                             We understand your business, goals and target audience.
                         </p>
-                        
-                        <!-- Underline decorative border highlight -->
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></div>
                     </div>
 
                     <!-- Step 2 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group overflow-hidden text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="200">
                         <!-- Giant Step Number watermark -->
-                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             02
                         </span>
                         
                         <!-- Circular Icon Container -->
-                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300 flex-shrink-0">
-                            <i data-lucide="file-text" class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:rotate-12"></i>
+                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] flex-shrink-0">
+                            <i data-lucide="file-text" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
                         
                         <!-- Text Content -->
-                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#111111] transition-colors duration-300 uppercase">
+                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight uppercase">
                             Research
                         </h3>
                         <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-1.5 sm:mt-2 max-w-[160px] mx-auto">
                             In-depth research on your industry, audience and competitors.
                         </p>
-                        
-                        <!-- Underline decorative border highlight -->
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></div>
                     </div>
 
                     <!-- Step 3 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group overflow-hidden text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="300">
                         <!-- Giant Step Number watermark -->
-                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             03
                         </span>
                         
                         <!-- Circular Icon Container -->
-                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300 flex-shrink-0">
-                            <i data-lucide="target" class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:rotate-12"></i>
+                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] flex-shrink-0">
+                            <i data-lucide="target" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
                         
                         <!-- Text Content -->
-                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#111111] transition-colors duration-300 uppercase">
+                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight uppercase">
                             Strategize
                         </h3>
                         <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-1.5 sm:mt-2 max-w-[160px] mx-auto">
                             We create a customized strategy aligned with your objectives.
                         </p>
-                        
-                        <!-- Underline decorative border highlight -->
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></div>
                     </div>
 
                     <!-- Step 4 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group overflow-hidden text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="400">
                         <!-- Giant Step Number watermark -->
-                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             04
                         </span>
                         
                         <!-- Circular Icon Container -->
-                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300 flex-shrink-0">
-                            <i data-lucide="edit-3" class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:rotate-12"></i>
+                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] flex-shrink-0">
+                            <i data-lucide="edit-3" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
                         
                         <!-- Text Content -->
-                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#111111] transition-colors duration-300 uppercase">
+                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight uppercase">
                             Create
                         </h3>
                         <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-1.5 sm:mt-2 max-w-[160px] mx-auto">
                             Our team produces high-quality content and creatives.
                         </p>
-                        
-                        <!-- Underline decorative border highlight -->
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></div>
                     </div>
 
                     <!-- Step 5 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group overflow-hidden text-center" data-aos="fade-up" data-aos-delay="500">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="500">
                         <!-- Giant Step Number watermark -->
-                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             05
                         </span>
                         
                         <!-- Circular Icon Container -->
-                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300 flex-shrink-0">
-                            <i data-lucide="send" class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:rotate-12"></i>
+                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] flex-shrink-0">
+                            <i data-lucide="send" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
                         
                         <!-- Text Content -->
-                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#111111] transition-colors duration-300 uppercase">
+                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight uppercase">
                             Publish
                         </h3>
                         <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-1.5 sm:mt-2 max-w-[160px] mx-auto">
                             We launch across the right platforms at the right time.
                         </p>
-                        
-                        <!-- Underline decorative border highlight -->
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></div>
                     </div>
 
                     <!-- Step 6 -->
-                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group overflow-hidden text-center" data-aos="fade-up" data-aos-delay="600">
+                    <div class="relative bg-white border border-[#ECECEC] rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 text-center overflow-hidden" data-aos="fade-up" data-aos-delay="600">
                         <!-- Giant Step Number watermark -->
-                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none group-hover:text-[#111111]/5 transition-colors duration-300 font-heading">
+                        <span class="absolute top-2 right-4 text-xl sm:text-[40px] font-black text-gray-100/70 select-none pointer-events-none font-heading">
                             06
                         </span>
                         
                         <!-- Circular Icon Container -->
-                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300 flex-shrink-0">
-                            <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:rotate-12"></i>
+                        <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] flex-shrink-0">
+                            <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
                         
                         <!-- Text Content -->
-                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#111111] transition-colors duration-300 uppercase">
+                        <h3 class="text-xs sm:text-[16px] xl:text-[17px] font-extrabold text-[#111111] tracking-tight uppercase">
                             Optimize
                         </h3>
                         <p class="text-[10px] sm:text-[12px] text-[#666666] leading-relaxed font-light mt-1.5 sm:mt-2 max-w-[160px] mx-auto">
                             We analyze, learn and optimize for maximum results.
                         </p>
-                        
-                        <!-- Underline decorative border highlight -->
-                        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#111111] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></div>
                     </div>
                 </div>
             </div>
