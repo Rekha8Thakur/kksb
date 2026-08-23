@@ -751,9 +751,9 @@
                                 @endphp
                                 <div class="snap-start shrink-0 w-[calc((100%-12px)/2)] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] flex flex-col">
                                     @if($isDisabled)
-                                        <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-2xl hover:border-[#111111] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between h-full cursor-default">
+                                        <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white transition-all duration-500 flex flex-col justify-between h-full cursor-default">
                                     @else
-                                        <a href="/portfolio/{{ $project->slug }}" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-2xl hover:border-[#111111] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between h-full">
+                                        <a href="/portfolio/{{ $project->slug }}" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white transition-all duration-500 flex flex-col justify-between h-full">
                                     @endif
                                         
                                         <!-- Image aspect ratio 4/3 -->
@@ -825,9 +825,9 @@
                                 ]);
                             @endphp
                             @if($isDisabled)
-                                <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-2xl hover:border-[#111111] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between cursor-default" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
+                                <div class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white transition-all duration-500 flex flex-col justify-between cursor-default" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
                             @else
-                                <a href="/portfolio/{{ $project->slug }}" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white hover:shadow-2xl hover:border-[#111111] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
+                                <a href="/portfolio/{{ $project->slug }}" class="group border border-[#ECECEC] rounded-[20px] overflow-hidden bg-white transition-all duration-500 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
                             @endif
                                 <!-- Image aspect ratio 4/3 -->
                                 <div class="relative overflow-hidden aspect-[4/3] bg-gray-100">
