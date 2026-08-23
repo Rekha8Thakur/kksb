@@ -239,7 +239,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                     <!-- Stat 1 -->
                     <div class="group relative border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 lg:p-5 xl:p-8 text-center bg-white hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 overflow-hidden" 
-                         data-aos="fade-up" data-aos-delay="100" data-parallax-speed="0.04">
+                          data-aos="fade-up" data-aos-delay="100">
                         <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300">
                             <i data-lucide="handshake" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
@@ -252,7 +252,7 @@
 
                     <!-- Stat 2 -->
                     <div class="group relative border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 lg:p-5 xl:p-8 text-center bg-white hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 overflow-hidden" 
-                         data-aos="fade-up" data-aos-delay="200" data-parallax-speed="0.09">
+                          data-aos="fade-up" data-aos-delay="200">
                         <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300">
                             <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
@@ -263,7 +263,7 @@
 
                     <!-- Stat 3 -->
                     <div class="group relative border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 lg:p-5 xl:p-8 text-center bg-white hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 overflow-hidden" 
-                         data-aos="fade-up" data-aos-delay="300" data-parallax-speed="0.04">
+                          data-aos="fade-up" data-aos-delay="300">
                         <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300">
                             <i data-lucide="award" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
@@ -276,7 +276,7 @@
 
                     <!-- Stat 4 -->
                     <div class="group relative border border-[#ECECEC] rounded-[16px] sm:rounded-[24px] p-4 sm:p-8 lg:p-5 xl:p-8 text-center bg-white hover:border-[#111111] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 overflow-hidden" 
-                         data-aos="fade-up" data-aos-delay="400" data-parallax-speed="0.09">
+                          data-aos="fade-up" data-aos-delay="400">
                         <div class="w-10 h-10 mx-auto mb-3 sm:mb-4 rounded-xl sm:rounded-2xl bg-[#FF6A00]/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-300">
                             <i data-lucide="map-pin" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
