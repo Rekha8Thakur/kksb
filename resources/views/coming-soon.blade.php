@@ -61,21 +61,23 @@
         .delay-badge { animation-delay: 950ms; }
         .delay-footer { animation-delay: 1100ms; }
 
-        /* 3. Breathing Orange Text Glow */
-        @keyframes orangeGlow {
+        /* 3. Pulsating Blink Glow Animation for SOON text */
+        @keyframes pulsateBlink {
             0%, 100% {
-                text-shadow: 0 0 15px rgba(255, 106, 0, 0.1), 0 0 30px rgba(255, 106, 0, 0.05);
+                opacity: 0.35;
+                text-shadow: 0 0 10px rgba(255, 106, 0, 0.15);
             }
             50% {
-                text-shadow: 0 0 25px rgba(255, 106, 0, 0.4), 0 0 45px rgba(255, 106, 0, 0.25);
+                opacity: 1;
+                text-shadow: 0 0 35px rgba(255, 106, 0, 0.75), 0 0 60px rgba(255, 106, 0, 0.4);
             }
         }
-        .animate-orange-glow {
-            animation: orangeGlow 4.5s ease-in-out infinite;
+        .animate-pulsate-blink {
+            animation: pulsateBlink 2.2s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="bg-black text-white min-h-screen flex items-center justify-center font-sans antialiased relative overflow-hidden selection:bg-[#FF6A00] selection:text-white">
+<body class="bg-black text-white min-h-screen flex flex-col justify-center items-center font-sans antialiased relative overflow-y-auto selection:bg-[#FF6A00] selection:text-white">
 
     <!-- Fullscreen Photographic Background with Ken Burns Motion -->
     <div class="absolute inset-0 bg-cover bg-center z-0 scale-110 filter brightness-[0.55] blur-md animate-kenburns" 
@@ -88,8 +90,8 @@
     <!-- Pulsing Orange Ambient Light behind the card -->
     <div class="absolute w-[500px] h-[500px] bg-[#FF6A00]/5 rounded-full blur-[140px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1 pointer-events-none"></div>
 
-    <!-- Centered Glassmorphic Card Container -->
-    <div class="relative z-10 w-full max-w-xl mx-4 my-8 bg-zinc-950/75 backdrop-blur-xl border border-zinc-800/40 rounded-[32px] p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_40px_rgba(255,106,0,0.06)] flex flex-col items-center text-center space-y-8">
+    <!-- Centered Glassmorphic Card Container (Perfect responsive centering) -->
+    <div class="relative z-10 w-full max-w-xl mx-4 my-12 sm:mx-auto bg-zinc-950/75 backdrop-blur-xl border border-zinc-800/40 rounded-[32px] p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_40px_rgba(255,106,0,0.06)] flex flex-col items-center text-center space-y-8">
 
         <!-- Top: Logo -->
         <div class="flex justify-center w-full reveal-item delay-logo">
@@ -104,7 +106,7 @@
                 COMING
             </h1>
             <div class="reveal-item delay-soon">
-                <span class="text-5xl sm:text-6xl font-extrabold tracking-[0.2em] uppercase font-sans-soon block text-[#FF6A00] pl-[0.2em] animate-orange-glow">
+                <span class="text-5xl sm:text-6xl font-extrabold tracking-[0.2em] uppercase font-sans-soon block text-[#FF6A00] pl-[0.2em] animate-pulsate-blink">
                     SOON
                 </span>
             </div>
