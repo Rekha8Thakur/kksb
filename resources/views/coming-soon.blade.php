@@ -29,7 +29,7 @@
 <body class="bg-black text-white min-h-screen flex items-center justify-center font-sans antialiased relative overflow-x-hidden selection:bg-[#FF6A00] selection:text-white">
 
     <!-- Fullscreen Photographic Background -->
-    <div class="absolute inset-0 bg-cover bg-center z-0 scale-105 filter brightness-[0.7] transition-all duration-700" 
+    <div class="absolute inset-0 bg-cover bg-center z-0 scale-110 filter brightness-[0.7] blur-md transition-all duration-700" 
          style="background-image: url('{{ asset('images/coming_soon_camera.jpg') }}');"></div>
 
     <!-- Deep Ambient Glow & Radial Vignette Overlay -->
