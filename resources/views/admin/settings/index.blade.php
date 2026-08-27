@@ -36,7 +36,7 @@
                 <div x-show="tab === 'general'" class="space-y-6">
                     <h3 class="text-base font-bold text-gray-900 dark:text-white">General Brand Settings</h3>
                     
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="space-y-2">
                             <label class="text-sm font-semibold text-gray-700 dark:text-zinc-300">Site Name</label>
                             <input type="text" name="site_name" value="{{ App\Models\Setting::get('site_name', 'KKSB Studios') }}" class="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-300 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:ring-emerald-500 focus:border-emerald-500">
@@ -45,6 +45,15 @@
                         <div class="space-y-2">
                             <label class="text-sm font-semibold text-gray-700 dark:text-zinc-300">Site Tagline</label>
                             <input type="text" name="site_tagline" value="{{ App\Models\Setting::get('site_tagline') }}" class="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-300 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700 dark:text-zinc-300">Website Status / Mode</label>
+                            <select name="website_status" class="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-300 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                                <option value="live" {{ App\Models\Setting::get('website_status', 'live') == 'live' ? 'selected' : '' }}>Actual Site (Live)</option>
+                                <option value="coming_soon" {{ App\Models\Setting::get('website_status', 'live') == 'coming_soon' ? 'selected' : '' }}>Launching Soon (Coming Soon)</option>
+                                <option value="maintenance" {{ App\Models\Setting::get('website_status', 'live') == 'maintenance' ? 'selected' : '' }}>Currently at Service (Under Maintenance)</option>
+                            </select>
                         </div>
                     </div>
 
