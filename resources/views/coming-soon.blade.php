@@ -103,9 +103,11 @@
             <h1 class="text-5xl sm:text-6xl font-normal tracking-wide uppercase font-serif-coming text-white reveal-item delay-coming">
                 COMING
             </h1>
-            <span class="text-5xl sm:text-6xl font-extrabold tracking-[0.2em] uppercase font-sans-soon block text-[#FF6A00] pl-[0.2em] reveal-item delay-soon animate-orange-glow">
-                SOON
-            </span>
+            <div class="reveal-item delay-soon">
+                <span class="text-5xl sm:text-6xl font-extrabold tracking-[0.2em] uppercase font-sans-soon block text-[#FF6A00] pl-[0.2em] animate-orange-glow">
+                    SOON
+                </span>
+            </div>
         </div>
 
         <!-- Thin Glowing Divider Line -->
