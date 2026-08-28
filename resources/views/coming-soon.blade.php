@@ -91,7 +91,7 @@
     <div class="absolute w-[500px] h-[500px] bg-[#FF6A00]/5 rounded-full blur-[140px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1 pointer-events-none"></div>
 
     <!-- Centered Glassmorphic Card Container (Perfect responsive centering) -->
-    <div class="relative z-10 w-full max-w-xl mx-4 my-12 sm:mx-auto bg-zinc-950/75 backdrop-blur-xl border border-zinc-800/40 rounded-[32px] p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_40px_rgba(255,106,0,0.06)] flex flex-col items-center text-center space-y-8">
+    <div class="relative z-10 w-[calc(100%-2rem)] sm:w-full max-w-xl sm:mx-auto my-12 bg-zinc-950/75 backdrop-blur-xl border border-zinc-800/40 rounded-[32px] p-6 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_40px_rgba(255,106,0,0.06)] flex flex-col items-center text-center space-y-8">
 
         <!-- Top: Logo -->
         <div class="flex justify-center w-full reveal-item delay-logo">
