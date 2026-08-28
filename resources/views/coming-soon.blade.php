@@ -25,7 +25,7 @@
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         }
 
-        /* 1. Ken Burns Backdrop Animation */
+        /* 1. Ken Burns Backdrop Animation (Desktop Only) */
         @keyframes kenburns {
             0% {
                 transform: scale(1.1) translate(0, 0);
@@ -38,7 +38,7 @@
             animation: kenburns 35s ease-out infinite alternate;
         }
 
-        /* 2. Fade In Up Stagger Animations */
+        /* 2. Fade In Up Stagger Animations (Desktop Only) */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -61,6 +61,14 @@
         .delay-badge { animation-delay: 950ms; }
         .delay-footer { animation-delay: 1100ms; }
 
+        /* Disable stagger entrance slide animations on mobile view */
+        @media (max-width: 640px) {
+            .reveal-item {
+                opacity: 1 !important;
+                animation: none !important;
+            }
+        }
+
         /* 3. Pulsating Blink Glow Animation for SOON text */
         @keyframes pulsateBlink {
             0%, 100% {
@@ -79,22 +87,22 @@
 </head>
 <body class="bg-black text-white min-h-screen font-sans antialiased relative overflow-y-auto selection:bg-[#FF6A00] selection:text-white">
 
-    <!-- Fullscreen Photographic Background with Ken Burns Motion -->
-    <div class="absolute inset-0 bg-cover bg-center z-0 scale-110 filter brightness-[0.55] blur-md animate-kenburns" 
+    <!-- Fullscreen Photographic Background (Hidden on mobile) -->
+    <div class="hidden sm:block absolute inset-0 bg-cover bg-center z-0 scale-110 filter brightness-[0.55] blur-md animate-kenburns" 
          style="background-image: url('{{ asset('images/coming_soon_camera.jpg') }}');"></div>
 
-    <!-- Deep Ambient Glow & Radial Vignette Overlay -->
-    <div class="absolute inset-0 bg-radial-gradient z-1 pointer-events-none" 
+    <!-- Deep Ambient Glow & Radial Vignette Overlay (Hidden on mobile) -->
+    <div class="hidden sm:block absolute inset-0 bg-radial-gradient z-1 pointer-events-none" 
          style="background: radial-gradient(circle at center, rgba(7,7,7,0.3) 0%, rgba(0,0,0,0.96) 100%);"></div>
 
-    <!-- Pulsing Orange Ambient Light behind the card -->
-    <div class="absolute w-[500px] h-[500px] bg-[#FF6A00]/5 rounded-full blur-[140px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1 pointer-events-none"></div>
+    <!-- Pulsing Orange Ambient Light behind the card (Hidden on mobile) -->
+    <div class="hidden sm:block absolute w-[500px] h-[500px] bg-[#FF6A00]/5 rounded-full blur-[140px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1 pointer-events-none"></div>
 
-    <!-- Scrollable Centering Wrapper (Resolves vertical/horizontal flexbox scroll cuts) -->
+    <!-- Scrollable Centering Wrapper -->
     <div class="min-h-screen w-full flex flex-col justify-center items-center p-4 sm:p-6 lg:p-8 relative z-10">
 
-        <!-- Centered Glassmorphic Card Container -->
-        <div class="w-full max-w-xl bg-zinc-950/75 backdrop-blur-xl border border-zinc-800/40 rounded-[32px] p-6 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_40px_rgba(255,106,0,0.06)] flex flex-col items-center text-center space-y-8">
+        <!-- Card Container (Renders flat on mobile, glassmorphic on desktop) -->
+        <div class="w-full max-w-xl bg-transparent sm:bg-zinc-950/75 sm:backdrop-blur-xl sm:border sm:border-zinc-800/40 rounded-[32px] p-4 sm:p-12 lg:p-14 sm:shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_40px_rgba(255,106,0,0.06)] flex flex-col items-center text-center space-y-8">
 
             <!-- Top: Logo -->
             <div class="flex justify-center w-full reveal-item delay-logo">
