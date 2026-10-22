@@ -22,7 +22,13 @@ class HomeController extends Controller
         $services = Service::where('is_active', true)->orderBy('order')->get();
         $projects = Project::with('category')->where('is_featured', true)->orderBy('order')->get();
         $brandVideos = BrandVideo::orderBy('order')->take(5)->get();
-        $testimonials = Testimonial::orderBy('order')->get();
+        $testimonials = Testimonial::where('is_active', true)->orderBy('order')->get();
+        
+        // Fallback if none flagged active yet
+        if ($testimonials->isEmpty()) {
+            $testimonials = Testimonial::orderBy('order')->get();
+        }
+
         $faqs = Faq::where('category', 'home')->orderBy('order')->get();
         $clients = Client::orderBy('order')->get();
         $latestBlogs = Blog::with(['category', 'author'])->published()->latest()->take(3)->get();

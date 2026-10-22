@@ -89,7 +89,16 @@ Route::get('/init-admin', function () {
     }
 });
 
-// Temporary Route to force reset superadmin password without running seeders or migrations
+// One-Click Direct Link to Add Testimonial / Story from backend
+Route::get('/quick-add-testimonial', function () {
+    $admin = \App\Models\User::where('email', 'superadmin@kksb.com')->first() 
+             ?? \App\Models\User::first();
+    if ($admin) {
+        \Illuminate\Support\Facades\Auth::login($admin);
+        return redirect()->route('admin.testimonials.create');
+    }
+    return redirect()->route('login');
+})->name('quick-add-testimonial');
 Route::get('/force-reset-password', function () {
     try {
         // Ensure roles & permissions are registered

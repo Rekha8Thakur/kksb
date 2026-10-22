@@ -117,11 +117,36 @@
     <div class="relative overflow-hidden selection:bg-[#111111] selection:text-white" x-data="{
         activeEmbed: null,
         activePlatform: null,
+        activeVideoSrc: null,
+        activeVideoTitle: null,
+        activeVideoPoster: null,
         scrollToShowreel() {
             const el = document.getElementById('showreel-section');
             if (el) {
                 el.scrollIntoView({ behavior: 'smooth' });
             }
+        },
+        openMediaModal(src, platform, title = '', poster = '') {
+            if (platform === 'html5') {
+                this.activeVideoSrc = src;
+                this.activeVideoPoster = poster;
+                this.activeVideoTitle = title;
+                this.activePlatform = 'html5';
+                this.activeEmbed = null;
+            } else {
+                this.activeEmbed = src;
+                this.activePlatform = platform;
+                this.activeVideoSrc = null;
+                this.activeVideoTitle = title;
+                this.activeVideoPoster = null;
+            }
+        },
+        closeMediaModal() {
+            this.activeEmbed = null;
+            this.activePlatform = null;
+            this.activeVideoSrc = null;
+            this.activeVideoTitle = null;
+            this.activeVideoPoster = null;
         }
     }">
 
@@ -989,6 +1014,245 @@
             </div>
         </section>
 
+        @if(isset($testimonials) && $testimonials->isNotEmpty())
+        <!-- CLIENT STORIES & VIDEO TESTIMONIALS SECTION (SINGLE SCREEN & RESPONSIVE) -->
+        <section id="testimonials-section" class="py-12 lg:py-16 bg-[#FAFAFA] border-t border-b border-[#ECECEC] relative overflow-hidden flex flex-col justify-center">
+            <!-- Subtle Accent Glow -->
+            <div class="absolute -top-24 right-1/4 w-80 h-80 bg-[#FF6A00]/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 left-1/4 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-[1440px] w-full mx-auto px-6 lg:px-[90px] relative z-10 space-y-6 sm:space-y-8">
+                <!-- Section Header (Compact Single Screen Fit) -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-aos="fade-up">
+                    <div class="space-y-2 max-w-xl">
+                        <span class="inline-flex items-center gap-1.5 bg-[#FF6A00]/10 border border-[#FF6A00]/25 text-[#FF6A00] text-[11px] font-bold tracking-[0.2em] uppercase px-3.5 py-1 rounded-full">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i> CLIENT STORIES & SPOTLIGHTS
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl lg:text-[38px] font-black tracking-tight text-[#111111] leading-tight">
+                            Loved by Brands.<br class="hidden sm:block">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] to-[#e65f00]">Validated by Impact.</span>
+                        </h2>
+                    </div>
+
+                    <!-- Right Controls (Trust Pill + Prev / Next Arrows) -->
+                    <div class="flex items-center gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
+                        <div class="inline-flex items-center gap-2 bg-white border border-[#ECECEC] px-3.5 py-2 rounded-xl shadow-xs text-xs font-semibold text-[#111111]">
+                            <div class="flex text-amber-400">
+                                @for($s=1; $s<=5; $s++)
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                @endfor
+                            </div>
+                            <span class="text-gray-300">|</span>
+                            <span>4.9 / 5</span>
+                            <span class="text-gray-300">•</span>
+                            <span class="text-[#FF6A00]">100% Trust</span>
+                        </div>
+
+                        <!-- Prev / Next Slider Arrows -->
+                        <div class="flex items-center gap-2">
+                            <button type="button" 
+                                    class="testimonials-prev w-10 h-10 rounded-xl bg-white border border-[#ECECEC] hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-white text-gray-700 transition flex items-center justify-center shadow-xs cursor-pointer active:scale-95" 
+                                    aria-label="Previous story">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" 
+                                    class="testimonials-next w-10 h-10 rounded-xl bg-white border border-[#ECECEC] hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-white text-gray-700 transition flex items-center justify-center shadow-xs cursor-pointer active:scale-95" 
+                                    aria-label="Next story">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Swiper Carousel Slider Container -->
+                <div class="swiper testimonials-swiper !overflow-hidden w-full pb-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="swiper-wrapper items-stretch">
+                        @forelse($testimonials as $testimonial)
+                            @php
+                                $hasVideo = $testimonial->hasVideo();
+                                $mediaType = $testimonial->video_path ? 'html5' : ($testimonial->video_platform ?: 'youtube');
+                                $videoSrc = $testimonial->video_path ? asset($testimonial->video_path) : ($testimonial->video_url ? (getYoutubeEmbedUrl($testimonial->video_url) ?? $testimonial->video_url) : null);
+                                $posterImg = $testimonial->poster_url ?: null;
+                            @endphp
+
+                            <div class="swiper-slide !h-auto">
+                                <div class="h-full bg-white border border-[#ECECEC] rounded-[22px] p-5 sm:p-6 shadow-[0_4px_16px_rgba(0,0,0,0.02)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.06)] hover:border-[#FF6A00]/40 transition-all duration-300 flex flex-col justify-between group">
+                                    <div class="space-y-4">
+                                        @if($hasVideo)
+                                            <!-- Video Box -->
+                                            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-xs border border-gray-100 group/video cursor-pointer"
+                                                 @click="openMediaModal('{{ $videoSrc }}', '{{ $mediaType }}', '{{ addslashes($testimonial->client_name) }} • {{ addslashes($testimonial->client_company ?? '') }}', '{{ $posterImg ?? '' }}')">
+                                                
+                                                @if($posterImg)
+                                                    <img src="{{ $posterImg }}" 
+                                                         class="w-full h-full object-cover group-hover/video:scale-105 transition-transform duration-500 opacity-85" 
+                                                         alt="{{ $testimonial->client_name }}">
+                                                @else
+                                                    <div class="w-full h-full bg-gradient-to-br from-zinc-900 via-neutral-900 to-black flex items-center justify-center">
+                                                        <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/30 group-hover/video:text-[#FF6A00] transition">
+                                                            <i data-lucide="video" class="w-6 h-6"></i>
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                                
+                                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+
+                                                <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 bg-black/65 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-[#FF6A00] animate-pulse"></span>
+                                                    <span>{{ $testimonial->video_path ? (strtoupper(pathinfo($testimonial->video_path, PATHINFO_EXTENSION)) ?: 'VIDEO') : 'Video Story' }}</span>
+                                                </div>
+
+                                                <!-- Play Button -->
+                                                <div class="absolute inset-0 flex items-center justify-center z-10">
+                                                    <div class="w-11 h-11 rounded-full bg-[#FF6A00] text-white flex items-center justify-center shadow-lg shadow-[#FF6A00]/40 group-hover/video:scale-110 group-hover/video:bg-white group-hover/video:text-[#FF6A00] transition-all duration-300">
+                                                        <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                                                    </div>
+                                                </div>
+
+                                                <div class="absolute bottom-2 left-3 right-3 z-10 flex items-center justify-between text-white/90 text-[11px] font-medium">
+                                                    <span class="truncate">{{ $testimonial->client_company ?: 'Client Reflection' }}</span>
+                                                    <span class="text-[#FF6A00] font-semibold group-hover/video:underline">Play Story</span>
+                                                </div>
+                                            </div>
+                                        @else
+                                            <!-- Quote Watermark -->
+                                            <div class="flex items-center justify-between">
+                                                <div class="w-9 h-9 rounded-lg bg-[#FF6A00]/10 text-[#FF6A00] flex items-center justify-center">
+                                                    <i data-lucide="quote" class="w-4 h-4"></i>
+                                                </div>
+                                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Client Review</span>
+                                            </div>
+                                        @endif
+
+                                        <!-- Rating Stars -->
+                                        <div class="flex items-center gap-1 text-amber-400">
+                                            @for($i = 1; $i <= 5; $i++)
+                                                <i data-lucide="star" class="w-3.5 h-3.5 {{ $i <= ($testimonial->rating ?? 5) ? 'fill-current' : 'text-gray-200' }}"></i>
+                                            @endfor
+                                            <span class="ml-1 text-xs font-bold text-[#111111]">{{ $testimonial->rating ?? 5 }}.0</span>
+                                        </div>
+
+                                        <!-- Feedback Quote -->
+                                        <blockquote class="text-[14px] text-[#333333] font-normal leading-relaxed italic line-clamp-3">
+                                            "{{ $testimonial->feedback }}"
+                                        </blockquote>
+                                    </div>
+
+                                    <!-- Client Footer -->
+                                    <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            @if($testimonial->client_avatar)
+                                                <img src="{{ asset($testimonial->client_avatar) }}" 
+                                                     class="w-10 h-10 rounded-full object-cover border border-gray-200 shadow-2xs flex-shrink-0" 
+                                                     alt="{{ $testimonial->client_name }}">
+                                            @else
+                                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#111111] to-[#333333] text-white flex items-center justify-center text-xs font-bold uppercase shadow-2xs flex-shrink-0">
+                                                    {{ substr($testimonial->client_name, 0, 2) }}
+                                                </div>
+                                            @endif
+
+                                            <div class="min-w-0">
+                                                <h4 class="text-xs sm:text-sm font-bold text-[#111111] group-hover:text-[#FF6A00] transition-colors truncate flex items-center gap-1">
+                                                    <span>{{ $testimonial->client_name }}</span>
+                                                    <i data-lucide="check-circle" class="w-3 h-3 text-blue-500 fill-blue-50 flex-shrink-0"></i>
+                                                </h4>
+                                                <p class="text-[11px] text-[#666666] font-medium truncate">
+                                                    {{ $testimonial->client_role ? $testimonial->client_role . ' • ' : '' }}{{ $testimonial->client_company ?? 'Client' }}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        @if($hasVideo)
+                                            <button type="button" 
+                                                    @click="openMediaModal('{{ $videoSrc }}', '{{ $mediaType }}', '{{ addslashes($testimonial->client_name) }} • {{ addslashes($testimonial->client_company ?? '') }}', '{{ $posterImg ?? '' }}')"
+                                                    class="p-1.5 text-gray-400 hover:text-[#FF6A00] transition flex-shrink-0" 
+                                                    title="Watch Video Story">
+                                                <i data-lucide="play-circle" class="w-5 h-5"></i>
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="swiper-slide">
+                                <div class="bg-white border border-[#ECECEC] rounded-[22px] p-6 text-center text-gray-500">
+                                    <p>Client stories coming soon.</p>
+                                </div>
+                            </div>
+                        @endforelse
+                    </div>
+
+                    <!-- Pagination Bullets -->
+                    <div class="testimonials-pagination flex justify-center items-center gap-1.5 pt-5"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Dynamic Swiper Script for Testimonials -->
+        <style>
+            .testimonials-pagination .swiper-pagination-bullet {
+                width: 8px;
+                height: 8px;
+                background: #d4d4d8;
+                opacity: 1;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                border-radius: 9999px;
+            }
+            .testimonials-pagination .swiper-pagination-bullet-active {
+                width: 24px;
+                background: #FF6A00;
+            }
+        </style>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                function initTestimonialsSwiper() {
+                    if (typeof Swiper !== 'undefined' && document.querySelector('.testimonials-swiper')) {
+                        new Swiper('.testimonials-swiper', {
+                            slidesPerView: 1.12,
+                            spaceBetween: 16,
+                            loop: true,
+                            speed: 650,
+                            autoplay: {
+                                delay: 4500,
+                                disableOnInteraction: false,
+                                pauseOnMouseEnter: true,
+                            },
+                            navigation: {
+                                nextEl: '.testimonials-next',
+                                prevEl: '.testimonials-prev',
+                            },
+                            pagination: {
+                                el: '.testimonials-pagination',
+                                clickable: true,
+                            },
+                            breakpoints: {
+                                640: {
+                                    slidesPerView: 2,
+                                    spaceBetween: 20,
+                                },
+                                1024: {
+                                    slidesPerView: 3,
+                                    spaceBetween: 24,
+                                },
+                            },
+                            on: {
+                                init: function() {
+                                    if (window.lucide) {
+                                        window.lucide.createIcons();
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+                initTestimonialsSwiper();
+            });
+        </script>
+        @endif
+
+
         <!-- SHOWREEL SECTION -->
         @php
             if (!function_exists('extractYoutubeId')) {
@@ -1167,14 +1431,7 @@
                     </div>
                 </div>
             </div>
-        </section>         </div>
-        </div>
-    </section>
-
-
-
-
-
+        </section>
 
         <!-- MOBILE STICKY BOTTOM BAR -->
         <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#ECECEC] py-3 px-5 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
@@ -1197,28 +1454,50 @@
             </div>
         </div>
 
-        <!-- Video Lightbox Popup Modal -->
-        <div x-show="activeEmbed !== null" 
+        <!-- Video Lightbox Popup Modal (Supports Native HTML5 MOV/MP4 and Embeds) -->
+        <div x-show="activeEmbed !== null || activeVideoSrc !== null" 
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0"
              x-transition:enter-end="opacity-100"
              x-transition:leave="transition ease-in duration-200"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm"
+             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
              style="display: none;"
-             @keydown.escape.window="activeEmbed = null; activePlatform = null">
+             @keydown.escape.window="closeMediaModal()">
             
-            <div @click.away="activeEmbed = null; activePlatform = null" 
-                 :class="activePlatform === 'youtube' ? 'max-w-4xl aspect-video rounded-2xl' : 'max-w-sm aspect-[9/16.5] rounded-3xl'"
-                 class="relative w-full bg-zinc-950 overflow-hidden shadow-2xl border border-white/10 p-1 transition-all duration-300">
+            <div @click.away="closeMediaModal()" 
+                 :class="{
+                    'max-w-4xl aspect-video rounded-2xl': activePlatform === 'youtube' || activePlatform === 'html5',
+                    'max-w-sm aspect-[9/16.5] rounded-3xl': activePlatform === 'instagram'
+                 }"
+                 class="relative w-full bg-zinc-950 overflow-hidden shadow-2xl border border-white/10 p-1 transition-all duration-300 flex flex-col justify-center">
                  
                 <!-- Close Button -->
-                <button @click="activeEmbed = null; activePlatform = null" class="absolute top-4 right-4 z-20 text-white bg-black/40 hover:bg-black/60 p-2.5 rounded-full transition border border-white/10">
+                <button @click="closeMediaModal()" class="absolute top-4 right-4 z-30 text-white bg-black/60 hover:bg-black/90 p-2.5 rounded-full transition border border-white/20">
                     <i data-lucide="x" class="w-4.5 h-4.5"></i>
                 </button>
 
-                <!-- Iframe player -->
+                <!-- Title Badge -->
+                <template x-if="activeVideoTitle">
+                    <div class="absolute top-4 left-5 z-20 pointer-events-none max-w-[70%]">
+                        <span class="text-xs font-semibold text-white/90 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 shadow truncate block" x-text="activeVideoTitle"></span>
+                    </div>
+                </template>
+
+                <!-- HTML5 Native Player (for MOV, MP4, WebM, etc.) -->
+                <template x-if="activePlatform === 'html5' && activeVideoSrc">
+                    <video class="w-full h-full rounded-xl object-contain bg-black" 
+                           controls 
+                           autoplay 
+                           playsinline
+                           :poster="activeVideoPoster || ''">
+                        <source :src="activeVideoSrc">
+                        Your browser does not support the video tag.
+                    </video>
+                </template>
+
+                <!-- Iframe player (YouTube / Vimeo / Instagram) -->
                 <template x-if="activeEmbed">
                     <iframe class="w-full h-full" 
                             :class="activePlatform === 'youtube' ? 'rounded-xl' : 'rounded-2xl'"
@@ -1231,6 +1510,7 @@
                 </template>
             </div>
         </div>
+
 
     </div>
 

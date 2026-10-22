@@ -152,9 +152,12 @@
                     <span>Team & Authors</span>
                 </a>
                 @endcan
-
-
-
+                @can('manage testimonials')
+                <a href="{{ route('admin.testimonials.index') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.testimonials.*') ? 'bg-zinc-800 text-white' : 'hover:bg-zinc-800/50 hover:text-zinc-100' }}">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    <span>Client Stories (Testimonials)</span>
+                </a>
+                @endcan
                 @can('manage faqs')
                 <a href="{{ route('admin.faqs.index') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.faqs.*') ? 'bg-zinc-800 text-white' : 'hover:bg-zinc-800/50 hover:text-zinc-100' }}">
                     <i data-lucide="help-circle" class="w-4 h-4"></i>
@@ -239,7 +242,7 @@
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                     <div class="hidden sm:block text-sm font-medium text-gray-500 dark:text-zinc-400">
-                        Welcome, <span class="text-gray-900 dark:text-white font-semibold">{{ auth()->user()->name }}</span>
+                        Welcome, <span class="text-gray-900 dark:text-white font-semibold">{{ auth()->user()?->name ?? 'Admin' }}</span>
                     </div>
                 </div>
 
@@ -266,7 +269,7 @@
                     <div class="relative" x-data="{ open: false }">
                         <button @click="open = !open" class="flex items-center space-x-2 focus:outline-none">
                             <div class="w-8 h-8 rounded-full bg-zinc-900 text-white flex items-center justify-center font-bold text-sm border border-gray-200 dark:border-zinc-700">
-                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                                {{ strtoupper(substr(auth()->user()?->name ?? 'A', 0, 1)) }}
                             </div>
                         </button>
                         <div x-show="open" @click.away="open = false" 
