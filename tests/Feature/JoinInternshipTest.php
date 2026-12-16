@@ -103,6 +103,11 @@ class JoinInternshipTest extends TestCase
         $response->assertSee('Section 1: Personal Information', false);
         $response->assertSee('Section 2: Skills &amp; Availability', false);
         $response->assertSee('Section 3: Applicant Declaration', false);
+        $response->assertSee('goToStep(1)', false);
+        $response->assertSee('goToStep(2)', false);
+        $response->assertSee('goToStep(3)', false);
+        $response->assertSee('Personal Info', false);
+        $response->assertSee('Next Step', false);
         $response->assertSee('Video Editing', false);
         $response->assertSee('Video Editing &amp; Graphic Designing', false);
         $response->assertSee('Cinematography &amp; Photography', false);

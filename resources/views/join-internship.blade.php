@@ -1,4 +1,16 @@
 <x-frontend-layout>
+    @php
+        $step1Fields = ['name', 'phone', 'email', 'city', 'internship_interest', 'internship_other', 'expected_stipend'];
+        $step2Fields = ['skill_level', 'software_tools', 'internship_duration', 'work_onsite_solan', 'joining_availability', 'joining_other', 'resume', 'portfolio_url', 'why_join'];
+        $initialStep = 1;
+        if ($errors->any()) {
+            if (!$errors->hasAny($step1Fields) && $errors->hasAny($step2Fields)) {
+                $initialStep = 2;
+            } elseif (!$errors->hasAny($step1Fields) && !$errors->hasAny($step2Fields) && $errors->has('declaration_accepted')) {
+                $initialStep = 3;
+            }
+        }
+    @endphp
     <div class="min-h-screen bg-[#FAFAFA] py-12">
         <div class="max-w-3xl mx-auto px-6">
 
@@ -67,6 +79,8 @@
                   enctype="multipart/form-data"
                   class="space-y-8"
                   x-data="{
+                      step: {{ $initialStep }},
+                      maxStep: 3,
                       internshipInterest: @js(old('internship_interest', '')),
                       stipendOpenToDiscussion: {{ old('stipend_open_to_discussion') ? 'true' : 'false' }},
                       joiningAvailability: @js(old('joining_availability', '')),
@@ -116,42 +130,89 @@
                               : Math.max(1, Math.round(sizeKb)) + ' KB';
                           return true;
                       },
-                      validateAndSubmit() {
+                      validateStep(stepNum) {
+                          const container = document.getElementById('step-container-' + stepNum);
+                          if (!container) return true;
+
+                          if (stepNum === 2) {
+                              const resumeInput = container.querySelector('#resume');
+                              if (resumeInput && !this.validateResume({ target: resumeInput })) {
+                                  resumeInput.reportValidity();
+                                  return false;
+                              }
+
+                              const whyJoinEl = container.querySelector('#why_join');
+                              if (whyJoinEl) {
+                                  if (this.wordCount > 100) {
+                                      this.whyJoinError = 'Please keep your answer within 100 words.';
+                                      whyJoinEl.setCustomValidity(this.whyJoinError);
+                                      whyJoinEl.reportValidity();
+                                      return false;
+                                  } else {
+                                      this.whyJoinError = '';
+                                      whyJoinEl.setCustomValidity('');
+                                  }
+                              }
+                          }
+
+                          const inputs = container.querySelectorAll('input, select, textarea');
+                          for (let i = 0; i < inputs.length; i++) {
+                              const input = inputs[i];
+                              if (!input.checkValidity()) {
+                                  input.reportValidity();
+                                  return false;
+                              }
+                          }
+                          return true;
+                      },
+                      nextStep() {
+                          if (this.validateStep(this.step)) {
+                              if (this.step < this.maxStep) {
+                                  this.step++;
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                              }
+                          }
+                      },
+                      prevStep() {
+                          if (this.step > 1) {
+                              this.step--;
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }
+                      },
+                      goToStep(targetStep) {
+                          if (targetStep < this.step) {
+                              this.step = targetStep;
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                          } else if (targetStep > this.step) {
+                              for (let s = this.step; s < targetStep; s++) {
+                                  if (!this.validateStep(s)) {
+                                      return;
+                                  }
+                              }
+                              this.step = targetStep;
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }
+                      },
+                      submitForm() {
                           if (this.submitting) {
                               return;
                           }
 
-                          const resumeInput = this.$el.querySelector('#resume');
-                          if (resumeInput) {
-                              if (!this.validateResume({ target: resumeInput })) {
-                                  resumeInput.reportValidity();
+                          for (let s = 1; s <= this.maxStep; s++) {
+                              if (!this.validateStep(s)) {
+                                  this.step = s;
+                                  this.$nextTick(() => {
+                                      this.validateStep(s);
+                                  });
                                   return;
                               }
-                          }
-
-                          const whyJoinEl = this.$el.querySelector('#why_join');
-                          if (whyJoinEl) {
-                              if (this.wordCount > 100) {
-                                  this.whyJoinError = 'Please keep your answer within 100 words.';
-                                  whyJoinEl.setCustomValidity(this.whyJoinError);
-                                  whyJoinEl.reportValidity();
-                                  return;
-                              } else {
-                                  this.whyJoinError = '';
-                                  whyJoinEl.setCustomValidity('');
-                              }
-                          }
-
-                          if (!this.$el.checkValidity()) {
-                              this.$el.reportValidity();
-                              return;
                           }
 
                           this.submitting = true;
                           this.$el.submit();
                       }
                   }"
-                  @submit.prevent="validateAndSubmit">
+                  @submit.prevent="submitForm">
                 @csrf
 
                 <!-- Honeypot Bot Protection -->
@@ -159,8 +220,69 @@
                     <input type="text" name="honeypot" value="" tabindex="-1" autocomplete="off">
                 </div>
 
-                <!-- Section 1: Personal Information -->
-                <section aria-labelledby="section-1-heading" class="bg-white border border-gray-150 rounded-3xl p-8 shadow-sm space-y-6">
+                <!-- Step Navigation Tabs -->
+                <div class="bg-white border border-gray-150 rounded-3xl p-6 shadow-sm mb-8">
+                    <div class="grid grid-cols-3 gap-2 md:gap-4">
+                        <!-- Tab 1 -->
+                        <button type="button" @click="goToStep(1)"
+                                class="flex flex-col items-center text-center p-3 rounded-2xl transition duration-300 relative group"
+                                :class="step === 1 ? 'bg-[#FF6A00]/5 text-[#FF6A00]' : (step > 1 ? 'text-emerald-600 hover:bg-emerald-50/50' : 'text-gray-400 hover:bg-gray-50/50')">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold mb-2 transition"
+                                 :class="step === 1 ? 'bg-[#FF6A00] text-white shadow-md shadow-[#FF6A00]/25' : (step > 1 ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-400 group-hover:bg-gray-200')">
+                                <template x-if="step > 1">
+                                    <svg class="w-4 h-4 stroke-current" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </template>
+                                <template x-if="step <= 1">
+                                    <span>1</span>
+                                </template>
+                            </div>
+                            <span class="text-[10px] md:text-xs font-bold tracking-wide uppercase">Personal Info</span>
+                        </button>
+
+                        <!-- Tab 2 -->
+                        <button type="button" @click="goToStep(2)"
+                                class="flex flex-col items-center text-center p-3 rounded-2xl transition duration-300 relative group"
+                                :class="step === 2 ? 'bg-[#FF6A00]/5 text-[#FF6A00]' : (step > 2 ? 'text-emerald-600 hover:bg-emerald-50/50' : 'text-gray-400 hover:bg-gray-50/50')">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold mb-2 transition"
+                                 :class="step === 2 ? 'bg-[#FF6A00] text-white shadow-md shadow-[#FF6A00]/25' : (step > 2 ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-400 group-hover:bg-gray-200')">
+                                <template x-if="step > 2">
+                                    <svg class="w-4 h-4 stroke-current" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </template>
+                                <template x-if="step <= 2">
+                                    <span>2</span>
+                                </template>
+                            </div>
+                            <span class="text-[10px] md:text-xs font-bold tracking-wide uppercase">Skills &amp; Availability</span>
+                        </button>
+
+                        <!-- Tab 3 -->
+                        <button type="button" @click="goToStep(3)"
+                                class="flex flex-col items-center text-center p-3 rounded-2xl transition duration-300 relative group"
+                                :class="step === 3 ? 'bg-[#FF6A00]/5 text-[#FF6A00]' : 'text-gray-400 hover:bg-gray-50/50'">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold mb-2 transition"
+                                 :class="step === 3 ? 'bg-[#FF6A00] text-white shadow-md shadow-[#FF6A00]/25' : 'bg-gray-100 text-gray-400 group-hover:bg-gray-200')">
+                                <span>3</span>
+                            </div>
+                            <span class="text-[10px] md:text-xs font-bold tracking-wide uppercase">Declaration</span>
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar indicator -->
+                    <div class="w-full bg-gray-100 h-1.5 rounded-full mt-4 overflow-hidden">
+                        <div class="bg-[#FF6A00] h-full transition-all duration-500 rounded-full"
+                             :style="'width: ' + ((step - 1) / (maxStep - 1) * 100) + '%'"></div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal Information -->
+                <section id="step-container-1" aria-labelledby="section-1-heading"
+                         x-show="step === 1" x-transition.opacity.duration.300ms
+                         class="bg-white border border-gray-150 rounded-3xl p-8 shadow-sm space-y-6"
+                         style="display: {{ $initialStep === 1 ? 'block' : 'none' }};">
                     <h2 id="section-1-heading" class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
                         <span class="w-5 h-5 rounded-full bg-[#111111] text-white flex items-center justify-center text-xs">1</span>
                         Section 1: Personal Information
@@ -279,10 +401,20 @@
                             @error('expected_stipend') <p class="text-xs text-red-500 font-semibold">{{ $message }}</p> @enderror
                         </div>
                     </div>
+
+                    <!-- Actions -->
+                    <div class="pt-4 flex justify-end">
+                        <button type="button" @click="nextStep()" class="bg-[#FF6A00] hover:bg-[#E55F00] text-white font-bold h-12 px-8 rounded-xl text-sm transition duration-300 shadow-md shadow-[#FF6A00]/20">
+                            Next Step &rarr;
+                        </button>
+                    </div>
                 </section>
 
-                <!-- Section 2: Skills & Availability -->
-                <section aria-labelledby="section-2-heading" class="bg-white border border-gray-150 rounded-3xl p-8 shadow-sm space-y-6">
+                <!-- Step 2: Skills & Availability -->
+                <section id="step-container-2" aria-labelledby="section-2-heading"
+                         x-show="step === 2" x-transition.opacity.duration.300ms
+                         class="bg-white border border-gray-150 rounded-3xl p-8 shadow-sm space-y-6"
+                         style="display: {{ $initialStep === 2 ? 'block' : 'none' }};">
                     <h2 id="section-2-heading" class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
                         <span class="w-5 h-5 rounded-full bg-[#111111] text-white flex items-center justify-center text-xs">2</span>
                         Section 2: Skills &amp; Availability
@@ -442,10 +574,23 @@
                         </p>
                         @error('why_join') <p class="text-xs text-red-500 font-semibold">{{ $message }}</p> @enderror
                     </div>
+
+                    <!-- Actions -->
+                    <div class="pt-4 flex justify-between items-center">
+                        <button type="button" @click="prevStep()" class="border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold h-12 px-6 rounded-xl text-sm transition">
+                            &larr; Previous
+                        </button>
+                        <button type="button" @click="nextStep()" class="bg-[#FF6A00] hover:bg-[#E55F00] text-white font-bold h-12 px-8 rounded-xl text-sm transition duration-300 shadow-md shadow-[#FF6A00]/20">
+                            Next Step &rarr;
+                        </button>
+                    </div>
                 </section>
 
-                <!-- Section 3: Applicant Declaration -->
-                <section aria-labelledby="section-3-heading" class="bg-white border border-gray-150 rounded-3xl p-8 shadow-sm space-y-6">
+                <!-- Step 3: Applicant Declaration -->
+                <section id="step-container-3" aria-labelledby="section-3-heading"
+                         x-show="step === 3" x-transition.opacity.duration.300ms
+                         class="bg-white border border-gray-150 rounded-3xl p-8 shadow-sm space-y-6"
+                         style="display: {{ $initialStep === 3 ? 'block' : 'none' }};">
                     <h2 id="section-3-heading" class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
                         <span class="w-5 h-5 rounded-full bg-[#111111] text-white flex items-center justify-center text-xs">3</span>
                         Section 3: Applicant Declaration
@@ -463,12 +608,15 @@
                         @error('declaration_accepted') <p class="text-xs text-red-500 font-semibold">{{ $message }}</p> @enderror
                     </div>
 
-                    <!-- Submit Button -->
-                    <div class="pt-2">
+                    <!-- Actions -->
+                    <div class="pt-4 flex justify-between items-center gap-4">
+                        <button type="button" @click="prevStep()" class="border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold h-14 px-6 rounded-2xl text-sm transition">
+                            &larr; Previous
+                        </button>
                         <button type="submit"
                                 :disabled="submitting"
                                 :class="submitting ? 'opacity-70 cursor-not-allowed' : 'hover:bg-[#E55F00]'"
-                                class="w-full bg-[#FF6A00] text-white font-bold h-14 rounded-2xl text-sm transition duration-300 shadow-lg shadow-[#FF6A00]/25 flex items-center justify-center">
+                                class="flex-1 bg-[#FF6A00] text-white font-bold h-14 rounded-2xl text-sm transition duration-300 shadow-lg shadow-[#FF6A00]/25 flex items-center justify-center">
                             <span x-show="!submitting">Submit Application</span>
                             <span x-show="submitting" x-cloak style="display: none;">Submitting Application...</span>
                         </button>
