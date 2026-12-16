@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\JoinApplication;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class JoinController extends Controller
@@ -232,5 +234,163 @@ class JoinController extends Controller
         ]);
 
         return redirect()->route('join-us')->with('success', 'Your KKSB Creative Team application has been submitted successfully.');
+    }
+
+    /**
+     * Display Internship Application Web Page.
+     */
+    public function internshipForm(): View
+    {
+        return view('join-internship');
+    }
+
+    /**
+     * Store Internship Application submission.
+     */
+    public function storeInternship(Request $request): RedirectResponse
+    {
+        $internshipOptions = [
+            'Video Editing',
+            'Video Editing & Graphic Designing',
+            'Cinematography & Photography',
+            'Social Media Management + Content Writing & Scriptwriting',
+            'Digital Marketing & AI Automation',
+            'Social Media Management, Digital Marketing & AI Tools',
+            'Other (please specify)',
+        ];
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'phone' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s()]{7,20}$/'],
+            'email' => 'required|email|max:255',
+            'city' => 'required|string|max:255',
+            'internship_interest' => ['required', 'string', Rule::in($internshipOptions)],
+            'internship_other' => 'nullable|required_if:internship_interest,Other (please specify)|string|max:255',
+            'stipend_open_to_discussion' => 'nullable|boolean',
+            'expected_stipend' => [
+                Rule::requiredIf(fn () => ! $request->boolean('stipend_open_to_discussion')),
+                'nullable',
+                'numeric',
+                'min:0',
+                'max:1000000',
+            ],
+            'skill_level' => ['required', 'string', Rule::in(['Beginner', 'Intermediate', 'Advanced'])],
+            'software_tools' => 'required|string|max:1000',
+            'internship_duration' => ['required', 'string', Rule::in(['3 months', '6 months', 'More than 6 months'])],
+            'work_onsite_solan' => ['required', 'string', Rule::in(['Yes', 'No', 'Willing to relocate'])],
+            'joining_availability' => ['required', 'string', Rule::in(['Immediately', 'Within 15 days', 'Within 30 days', 'Other'])],
+            'joining_other' => 'nullable|required_if:joining_availability,Other|string|max:255',
+            'resume' => 'required|file|mimes:pdf,doc,docx|max:5120',
+            'portfolio_url' => 'nullable|url|max:500',
+            'why_join' => [
+                'required',
+                'string',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    $words = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY);
+                    if (count($words) > 100) {
+                        $fail('Your answer to "Why Do You Want to Join KKSB STUDIOS?" must not exceed 100 words.');
+                    }
+                },
+            ],
+            'declaration_accepted' => 'accepted',
+            'honeypot' => 'nullable|max:0',
+        ], [
+            'name.required' => 'Please enter your full name.',
+            'phone.required' => 'Please enter your WhatsApp number.',
+            'phone.regex' => 'Please enter a valid WhatsApp / phone number.',
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'city.required' => 'Please enter your current city or location.',
+            'internship_interest.required' => 'Please select the internship you are interested in.',
+            'internship_other.required_if' => 'Please specify the internship you are interested in.',
+            'expected_stipend.required' => 'Please enter your expected monthly stipend or select "Open to discussion".',
+            'expected_stipend.numeric' => 'Expected monthly stipend must be a valid number.',
+            'skill_level.required' => 'Please select your current skill level.',
+            'software_tools.required' => 'Please list the software or AI tools you are familiar with (or type "None").',
+            'internship_duration.required' => 'Please select how long you would like to intern with us.',
+            'work_onsite_solan.required' => 'Please indicate whether you can work on-site in Solan, Himachal Pradesh.',
+            'joining_availability.required' => 'Please select when you can join.',
+            'joining_other.required_if' => 'Please specify when you can join.',
+            'resume.required' => 'Please upload your resume.',
+            'resume.mimes' => 'Resume must be a PDF, DOC, or DOCX file.',
+            'resume.max' => 'Resume file size must not exceed 5 MB.',
+            'portfolio_url.url' => 'Please enter a valid portfolio URL (including http:// or https://).',
+            'why_join.required' => 'Please tell us why you want to join KKSB STUDIOS.',
+            'declaration_accepted.accepted' => 'You must confirm the applicant declaration before submitting.',
+        ]);
+
+        $resumeAbsolutePath = null;
+
+        try {
+            $file = $request->file('resume');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $destinationDir = public_path('uploads/applications/resumes');
+            File::ensureDirectoryExists($destinationDir);
+            $file->move($destinationDir, $filename);
+            $resumeAbsolutePath = $destinationDir . DIRECTORY_SEPARATOR . $filename;
+            $resumeUrl = '/uploads/applications/resumes/' . $filename;
+
+            $interestedInternship = $validated['internship_interest'] === 'Other (please specify)'
+                ? 'Other: ' . trim((string) $validated['internship_other'])
+                : $validated['internship_interest'];
+
+            $joiningTimeline = $validated['joining_availability'] === 'Other'
+                ? 'Other: ' . trim((string) $validated['joining_other'])
+                : $validated['joining_availability'];
+
+            $openToDiscussion = $request->boolean('stipend_open_to_discussion');
+
+            $formData = [
+                'city' => $validated['city'],
+                'internship_interest' => $validated['internship_interest'],
+                'internship_other' => $validated['internship_interest'] === 'Other (please specify)'
+                    ? trim((string) $validated['internship_other'])
+                    : null,
+                'expected_stipend' => $validated['expected_stipend'] ?? null,
+                'stipend_open_to_discussion' => $openToDiscussion,
+                'skill_level' => $validated['skill_level'],
+                'software_tools' => $validated['software_tools'],
+                'internship_duration' => $validated['internship_duration'],
+                'work_onsite_solan' => $validated['work_onsite_solan'],
+                'joining_availability' => $validated['joining_availability'],
+                'joining_other' => $validated['joining_availability'] === 'Other'
+                    ? trim((string) $validated['joining_other'])
+                    : null,
+                'joining_timeline_display' => $joiningTimeline,
+                'resume' => $resumeUrl,
+                'resumes' => [$resumeUrl],
+                'portfolio_url' => $validated['portfolio_url'] ?? null,
+                'why_join' => $validated['why_join'],
+                'declaration_accepted' => true,
+            ];
+
+            JoinApplication::create([
+                'type' => 'internship',
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'phone' => $validated['phone'],
+                'social_link' => $validated['portfolio_url'] ?? null,
+                'resume_link' => $resumeUrl,
+                'position' => $interestedInternship,
+                'message' => $validated['why_join'],
+                'form_data' => $formData,
+                'status' => 'pending',
+            ]);
+
+            return redirect()->route('join-internship')->with(
+                'success',
+                'Thank you for applying! We’ve received your application. Our team will review your profile and contact you if you’re shortlisted.'
+            );
+        } catch (\Throwable $e) {
+            if ($resumeAbsolutePath && File::exists($resumeAbsolutePath)) {
+                File::delete($resumeAbsolutePath);
+            }
+
+            report($e);
+
+            return redirect()->back()
+                ->withInput($request->except(['resume']))
+                ->with('error', 'We could not submit your internship application right now. Please try again.');
+        }
     }
 }

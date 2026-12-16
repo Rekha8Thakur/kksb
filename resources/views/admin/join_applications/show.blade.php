@@ -33,12 +33,14 @@
                         Type: 
                         @if($application->type === 'influencer')
                             <span class="font-bold text-purple-600 dark:text-purple-400">Influencer Partner</span>
+                        @elseif($application->type === 'internship')
+                            <span class="font-bold text-[#FF6A00] dark:text-orange-400">Internship Application</span>
                         @else
-                            <span class="font-bold text-blue-600 dark:text-blue-400">Careers & Internships</span>
+                            <span class="font-bold text-blue-600 dark:text-blue-400">Careers &amp; Internships</span>
                         @endif
                     </div>
                     
-                    @if($application->type === 'career' && $application->position)
+                    @if(($application->type === 'career' || $application->type === 'internship') && $application->position)
                         <div class="text-sm text-gray-700 dark:text-zinc-300">Position: <span class="font-semibold">{{ $application->position }}</span></div>
                     @endif
 
@@ -50,7 +52,7 @@
                                 <i data-lucide="external-link" class="w-3 h-3"></i>
                             </a>
                         </div>
-                    @elseif($application->type === 'career' && $application->resume_link)
+                    @elseif(($application->type === 'career' || $application->type === 'internship') && $application->resume_link)
                         <div class="text-sm text-gray-700 dark:text-zinc-300 pt-1">
                             Resume/Portfolio: 
                             <a href="{{ $application->resume_link }}" target="_blank" class="font-semibold text-blue-600 hover:underline inline-flex items-center space-x-1">
@@ -309,6 +311,97 @@
                                             </a>
                                         </div>
                                     @endforeach
+                                </div>
+                            </div>
+                        @endif
+                    @elseif($application->type === 'internship')
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Current City / Location</span>
+                                <p class="font-semibold text-gray-900 dark:text-white mt-0.5">{{ $application->form_data['city'] ?? 'N/A' }}</p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Interested Internship</span>
+                                <p class="font-semibold text-gray-900 dark:text-white mt-0.5">
+                                    {{ $application->form_data['internship_interest'] ?? ($application->position ?? 'N/A') }}
+                                    @if(!empty($application->form_data['internship_other']))
+                                        — {{ $application->form_data['internship_other'] }}
+                                    @endif
+                                </p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Expected Monthly Stipend (₹)</span>
+                                <p class="font-semibold text-gray-900 dark:text-white mt-0.5">
+                                    @if(!empty($application->form_data['expected_stipend']) || ($application->form_data['expected_stipend'] ?? null) === '0' || ($application->form_data['expected_stipend'] ?? null) === 0)
+                                        ₹{{ $application->form_data['expected_stipend'] }}/month
+                                        @if(!empty($application->form_data['stipend_open_to_discussion']))
+                                            (Open to discussion)
+                                        @endif
+                                    @elseif(!empty($application->form_data['stipend_open_to_discussion']))
+                                        Open to discussion
+                                    @else
+                                        N/A
+                                    @endif
+                                </p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Current Skill Level</span>
+                                <p class="font-semibold text-gray-900 dark:text-white mt-0.5">{{ $application->form_data['skill_level'] ?? 'N/A' }}</p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Internship Duration</span>
+                                <p class="font-semibold text-gray-900 dark:text-white mt-0.5">{{ $application->form_data['internship_duration'] ?? 'N/A' }}</p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">On-Site in Solan, HP?</span>
+                                <p class="font-semibold text-gray-900 dark:text-white mt-0.5">{{ $application->form_data['work_onsite_solan'] ?? 'N/A' }}</p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">When Can You Join?</span>
+                                <p class="font-semibold text-gray-900 dark:text-white mt-0.5">{{ $application->form_data['joining_timeline_display'] ?? ($application->form_data['joining_availability'] ?? 'N/A') }}</p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Portfolio / Work Samples</span>
+                                <p class="font-semibold text-gray-900 dark:text-white mt-0.5">
+                                    @if(!empty($application->form_data['portfolio_url']))
+                                        <a href="{{ $application->form_data['portfolio_url'] }}" target="_blank" class="text-blue-600 hover:underline inline-flex items-center gap-1.5">
+                                            <span>View Link</span>
+                                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                        </a>
+                                    @else
+                                        N/A
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Software or AI Tools -->
+                        <div class="bg-gray-50 dark:bg-zinc-850 p-4 rounded-xl border border-gray-100 dark:border-zinc-800 text-sm space-y-1">
+                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Software or AI Tools</span>
+                            <p class="text-gray-900 dark:text-white font-medium whitespace-pre-line leading-relaxed">{{ $application->form_data['software_tools'] ?? 'None specified' }}</p>
+                        </div>
+
+                        <!-- Declaration Status -->
+                        <div class="bg-gray-50 dark:bg-zinc-850 p-4 rounded-xl border border-gray-100 dark:border-zinc-800 text-sm space-y-1">
+                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Applicant Declaration</span>
+                            <p class="text-gray-900 dark:text-white font-medium">
+                                {{ !empty($application->form_data['declaration_accepted']) ? 'Confirmed & Agreed to be contacted by KKSB STUDIOS' : 'Not confirmed' }}
+                            </p>
+                        </div>
+
+                        <!-- Uploaded Resume -->
+                        @if(!empty($application->form_data['resume']) || $application->resume_link)
+                            <div class="space-y-2 pt-2">
+                                <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider block">Uploaded Resume</span>
+                                <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800 flex items-center justify-between text-sm">
+                                    <div class="flex items-center space-x-2.5">
+                                        <i data-lucide="file-text" class="w-5 h-5 text-red-500"></i>
+                                        <span class="font-medium text-gray-800 dark:text-zinc-200">Resume Document</span>
+                                    </div>
+                                    <a href="{{ asset($application->form_data['resume'] ?? $application->resume_link) }}" target="_blank" class="inline-flex items-center space-x-1.5 text-xs font-bold text-blue-600 hover:underline">
+                                        <span>Download / View</span>
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
                                 </div>
                             </div>
                         @endif

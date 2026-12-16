@@ -3,7 +3,8 @@
     <div class="relative overflow-hidden selection:bg-[#111111] selection:text-white" x-data="{
         showInfluencerModal: false,
         showCareerModal: false,
-        showNoVacancyModal: false
+        showNoVacancyModal: false,
+        showApplyOptionsModal: false
     }">
         <!-- HERO SECTION -->
         <section class="relative bg-white pt-8 lg:pt-10 pb-8 overflow-hidden">
@@ -160,10 +161,10 @@
                                     <span class="group-hover:translate-x-1 transition-transform duration-200 text-lg">&rarr;</span>
                                 </button>
                             @else
-                                <a href="{{ route('join-career') }}" class="w-full bg-[#111111] hover:bg-[#222222] text-white text-[16px] font-bold h-[58px] px-6 rounded-[14px] transition duration-300 flex items-center justify-center space-x-2 group shadow-sm hover:shadow-md">
+                                <button type="button" @click="showApplyOptionsModal = true" class="w-full bg-[#111111] hover:bg-[#222222] text-white text-[16px] font-bold h-[58px] px-6 rounded-[14px] transition duration-300 flex items-center justify-center space-x-2 group shadow-sm hover:shadow-md">
                                     <span>Apply Now</span>
                                     <span class="group-hover:translate-x-1 transition-transform duration-200 text-lg">&rarr;</span>
-                                </a>
+                                </button>
                             @endif
                         </div>
                     </div>
@@ -340,6 +341,55 @@
                             Submit Application
                         </button>
                     </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Apply Options Modal (Job vs Internship) -->
+        <div class="fixed inset-0 z-50 overflow-y-auto" x-show="showApplyOptionsModal" x-transition x-cloak style="display: none;" @keydown.escape.window="showApplyOptionsModal = false" role="dialog" aria-modal="true" aria-labelledby="apply-options-title">
+            <!-- Backdrop -->
+            <div class="fixed inset-0 bg-black/65 backdrop-blur-sm transition-opacity" @click="showApplyOptionsModal = false"></div>
+
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white border border-[#ECECEC] rounded-[24px] max-w-md w-full p-6 sm:p-8 relative shadow-2xl z-10 my-auto space-y-6" @click.away="showApplyOptionsModal = false">
+                    <!-- Close button -->
+                    <button type="button" @click="showApplyOptionsModal = false" aria-label="Close application options" class="absolute top-5 right-5 text-gray-400 hover:text-[#111111] transition focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Icon & Heading -->
+                    <div class="text-center space-y-3">
+                        <div class="w-14 h-14 bg-[#FF6A00]/10 rounded-full flex items-center justify-center text-[#FF6A00] mx-auto">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 id="apply-options-title" class="text-2xl font-bold text-[#111111]">Careers & Internships</h3>
+                            <p class="text-[14px] text-[#666666] leading-relaxed">
+                                Choose the opportunity you would like to apply for at KKSB Studios.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Two Options -->
+                    <div class="space-y-3 pt-1">
+                        <a href="{{ route('join-career') }}" class="w-full bg-[#111111] hover:bg-[#222222] text-white rounded-[14px] p-4 px-5 transition duration-300 flex items-center justify-between group shadow-sm hover:shadow-md">
+                            <div class="text-left">
+                                <span class="block text-[16px] font-bold">Apply for a Job</span>
+                                <span class="block text-[12px] text-gray-300 font-normal mt-0.5">Full-time, part-time & freelance roles</span>
+                            </div>
+                            <span class="group-hover:translate-x-1 transition-transform duration-200 text-lg">&rarr;</span>
+                        </a>
+
+                        <a href="{{ route('join-internship') }}" class="w-full bg-[#FF6A00] hover:bg-[#E55F00] text-white rounded-[14px] p-4 px-5 transition duration-300 flex items-center justify-between group shadow-sm hover:shadow-md shadow-[#FF6A00]/20">
+                            <div class="text-left">
+                                <span class="block text-[16px] font-bold">Apply for an Internship</span>
+                                <span class="block text-[12px] text-orange-100 font-normal mt-0.5">Learn, create and grow with us</span>
+                            </div>
+                            <span class="group-hover:translate-x-1 transition-transform duration-200 text-lg">&rarr;</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

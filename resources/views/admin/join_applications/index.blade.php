@@ -37,6 +37,8 @@
                                 <td class="px-6 py-4">
                                     @if($app->type === 'influencer')
                                         <span class="text-[10px] bg-purple-50 dark:bg-purple-950/20 text-purple-600 dark:text-purple-400 px-2 py-0.5 rounded border border-purple-100 dark:border-purple-900/30 uppercase font-bold tracking-wider">Influencer</span>
+                                    @elseif($app->type === 'internship')
+                                        <span class="text-[10px] bg-orange-50 dark:bg-orange-950/20 text-[#FF6A00] dark:text-orange-400 px-2 py-0.5 rounded border border-orange-100 dark:border-orange-900/30 uppercase font-bold tracking-wider">Internship</span>
                                     @else
                                         <span class="text-[10px] bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded border border-blue-100 dark:border-blue-900/30 uppercase font-bold tracking-wider">Career</span>
                                     @endif
@@ -46,7 +48,7 @@
                                     <div class="text-gray-400">{{ $app->phone ?? '-' }}</div>
                                 </td>
                                 <td class="px-6 py-4 text-zinc-800 dark:text-zinc-300">
-                                    @if($app->type === 'career')
+                                    @if($app->type === 'career' || $app->type === 'internship')
                                         <span class="bg-zinc-100 dark:bg-zinc-850 px-2 py-0.5 rounded text-xs">
                                             {{ $app->position ?? '-' }}
                                         </span>
@@ -60,7 +62,7 @@
                                             <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
                                             <span class="truncate max-w-[180px]">{{ $app->social_link }}</span>
                                         </a>
-                                    @elseif($app->type === 'career' && $app->resume_link)
+                                    @elseif(($app->type === 'career' || $app->type === 'internship') && $app->resume_link)
                                         <a href="{{ $app->resume_link }}" target="_blank" class="text-blue-600 hover:underline flex items-center space-x-1">
                                             <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                                             <span class="truncate max-w-[180px]">{{ $app->resume_link }}</span>

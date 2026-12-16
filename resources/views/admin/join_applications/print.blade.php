@@ -106,6 +106,10 @@
             background-color: #dbeafe;
             color: #1e40af;
         }
+        .badge-internship {
+            background-color: #ffedd5;
+            color: #c2410c;
+        }
         .btn-print-container {
             margin-bottom: 20px;
             display: flex;
@@ -179,12 +183,14 @@
                     <div>
                         @if($application->type === 'influencer')
                             <span class="badge badge-influencer">Influencer Partner</span>
+                        @elseif($application->type === 'internship')
+                            <span class="badge badge-internship">Internship Application</span>
                         @else
-                            <span class="badge badge-career">Careers & Internships</span>
+                            <span class="badge badge-career">Careers &amp; Internships</span>
                         @endif
                     </div>
                 </div>
-                @if($application->type === 'career' && $application->position)
+                @if(($application->type === 'career' || $application->type === 'internship') && $application->position)
                     <div class="field">
                         <div class="field-label">Applied Position</div>
                         <div class="field-value">{{ $application->position }}</div>
@@ -195,7 +201,7 @@
                         <div class="field-label">Social Profile Link</div>
                         <div class="field-value">{{ $application->social_link }}</div>
                     </div>
-                @elseif($application->type === 'career' && $application->resume_link)
+                @elseif(($application->type === 'career' || $application->type === 'internship') && $application->resume_link)
                     <div class="field">
                         <div class="field-label">Resume / Portfolio Link</div>
                         <div class="field-value">{{ $application->resume_link }}</div>
@@ -350,6 +356,67 @@
                             <div class="field-value"><a href="{{ $application->form_data['previous_work'] }}" target="_blank">{{ $application->form_data['previous_work'] }}</a></div>
                         </div>
                     @endif
+                </div>
+            @elseif($application->type === 'internship')
+                <div class="grid-3">
+                    <div class="field">
+                        <div class="field-label">Current City / Location</div>
+                        <div class="field-value">{{ $application->form_data['city'] ?? 'N/A' }}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Expected Monthly Stipend (₹)</div>
+                        <div class="field-value">
+                            @if(!empty($application->form_data['expected_stipend']) || ($application->form_data['expected_stipend'] ?? null) === '0' || ($application->form_data['expected_stipend'] ?? null) === 0)
+                                ₹{{ $application->form_data['expected_stipend'] }}/month{{ !empty($application->form_data['stipend_open_to_discussion']) ? ' (Open to discussion)' : '' }}
+                            @elseif(!empty($application->form_data['stipend_open_to_discussion']))
+                                Open to discussion
+                            @else
+                                N/A
+                            @endif
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Current Skill Level</div>
+                        <div class="field-value">{{ $application->form_data['skill_level'] ?? 'N/A' }}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Internship Duration</div>
+                        <div class="field-value">{{ $application->form_data['internship_duration'] ?? 'N/A' }}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">On-Site in Solan, HP?</div>
+                        <div class="field-value">{{ $application->form_data['work_onsite_solan'] ?? 'N/A' }}</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">When Can You Join?</div>
+                        <div class="field-value">{{ $application->form_data['joining_timeline_display'] ?? ($application->form_data['joining_availability'] ?? 'N/A') }}</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <div class="field">
+                        <div class="field-label">Interested Internship</div>
+                        <div class="field-value">
+                            {{ $application->form_data['internship_interest'] ?? ($application->position ?? 'N/A') }}
+                            @if(!empty($application->form_data['internship_other']))
+                                — {{ $application->form_data['internship_other'] }}
+                            @endif
+                        </div>
+                    </div>
+                    <div class="field" style="margin-top: 8px;">
+                        <div class="field-label">Software or AI Tools</div>
+                        <div class="field-value">{{ $application->form_data['software_tools'] ?? 'None specified' }}</div>
+                    </div>
+                    @if(!empty($application->form_data['portfolio_url']))
+                        <div class="field" style="margin-top: 8px;">
+                            <div class="field-label">Portfolio / Work Samples</div>
+                            <div class="field-value"><a href="{{ $application->form_data['portfolio_url'] }}" target="_blank">{{ $application->form_data['portfolio_url'] }}</a></div>
+                        </div>
+                    @endif
+                    <div class="field" style="margin-top: 8px;">
+                        <div class="field-label">Applicant Declaration</div>
+                        <div class="field-value">{{ !empty($application->form_data['declaration_accepted']) ? 'Confirmed & Agreed' : 'Not confirmed' }}</div>
+                    </div>
                 </div>
             @endif
         </div>

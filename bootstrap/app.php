@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'contact/submit',
             'join-influencer',
             'join-career',
+            'join-internship',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

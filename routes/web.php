@@ -39,6 +39,8 @@ Route::get('/join-influencer', [JoinController::class, 'influencerForm'])->name(
 Route::post('/join-influencer', [JoinController::class, 'storeInfluencer'])->name('join-influencer.store');
 Route::get('/join-career', [JoinController::class, 'careerForm'])->name('join-career');
 Route::post('/join-career', [JoinController::class, 'storeCareer'])->name('join-career.store');
+Route::get('/join-internship', [JoinController::class, 'internshipForm'])->name('join-internship');
+Route::post('/join-internship', [JoinController::class, 'storeInternship'])->name('join-internship.store');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
