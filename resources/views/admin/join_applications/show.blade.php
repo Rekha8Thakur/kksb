@@ -329,6 +329,7 @@
                                     @endif
                                 </p>
                             </div>
+                            @if(isset($application->form_data['expected_stipend']) || !empty($application->form_data['stipend_open_to_discussion']))
                             <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
                                 <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Expected Monthly Stipend (₹)</span>
                                 <p class="font-semibold text-gray-900 dark:text-white mt-0.5">
@@ -344,6 +345,7 @@
                                     @endif
                                 </p>
                             </div>
+                            @endif
                             <div class="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-xl border border-gray-100 dark:border-zinc-800">
                                 <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Current Skill Level</span>
                                 <p class="font-semibold text-gray-900 dark:text-white mt-0.5">{{ $application->form_data['skill_level'] ?? 'N/A' }}</p>

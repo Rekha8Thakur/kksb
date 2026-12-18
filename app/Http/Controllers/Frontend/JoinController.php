@@ -266,14 +266,6 @@ class JoinController extends Controller
             'city' => 'required|string|max:255',
             'internship_interest' => ['required', 'string', Rule::in($internshipOptions)],
             'internship_other' => 'nullable|required_if:internship_interest,Other (please specify)|string|max:255',
-            'stipend_open_to_discussion' => 'nullable|boolean',
-            'expected_stipend' => [
-                Rule::requiredIf(fn () => ! $request->boolean('stipend_open_to_discussion')),
-                'nullable',
-                'numeric',
-                'min:0',
-                'max:1000000',
-            ],
             'skill_level' => ['required', 'string', Rule::in(['Beginner', 'Intermediate', 'Advanced'])],
             'software_tools' => 'required|string|max:1000',
             'internship_duration' => ['required', 'string', Rule::in(['3 months', '6 months', 'More than 6 months'])],
@@ -303,8 +295,6 @@ class JoinController extends Controller
             'city.required' => 'Please enter your current city or location.',
             'internship_interest.required' => 'Please select the internship you are interested in.',
             'internship_other.required_if' => 'Please specify the internship you are interested in.',
-            'expected_stipend.required' => 'Please enter your expected monthly stipend or select "Open to discussion".',
-            'expected_stipend.numeric' => 'Expected monthly stipend must be a valid number.',
             'skill_level.required' => 'Please select your current skill level.',
             'software_tools.required' => 'Please list the software or AI tools you are familiar with (or type "None").',
             'internship_duration.required' => 'Please select how long you would like to intern with us.',
@@ -338,16 +328,12 @@ class JoinController extends Controller
                 ? 'Other: ' . trim((string) $validated['joining_other'])
                 : $validated['joining_availability'];
 
-            $openToDiscussion = $request->boolean('stipend_open_to_discussion');
-
             $formData = [
                 'city' => $validated['city'],
                 'internship_interest' => $validated['internship_interest'],
                 'internship_other' => $validated['internship_interest'] === 'Other (please specify)'
                     ? trim((string) $validated['internship_other'])
                     : null,
-                'expected_stipend' => $validated['expected_stipend'] ?? null,
-                'stipend_open_to_discussion' => $openToDiscussion,
                 'skill_level' => $validated['skill_level'],
                 'software_tools' => $validated['software_tools'],
                 'internship_duration' => $validated['internship_duration'],

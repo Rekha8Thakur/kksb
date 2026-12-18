@@ -38,7 +38,6 @@ class JoinInternshipTest extends TestCase
             'city' => 'Solan',
             'internship_interest' => 'Video Editing',
             'internship_other' => '',
-            'expected_stipend' => '8000',
             'skill_level' => 'Intermediate',
             'software_tools' => 'Premiere Pro, After Effects, ChatGPT',
             'internship_duration' => '6 months',
@@ -117,6 +116,8 @@ class JoinInternshipTest extends TestCase
         $response->assertSee('Other (please specify)', false);
         $response->assertSee('I confirm that the information provided is accurate and agree to be contacted by KKSB STUDIOS regarding my application.', false);
         $response->assertSee('Submit Application', false);
+        $response->assertDontSee('Expected Monthly Stipend', false);
+        $response->assertDontSee('expected_stipend', false);
     }
 
     public function test_internship_application_submits_successfully_and_persists_all_fields(): void
@@ -142,8 +143,8 @@ class JoinInternshipTest extends TestCase
 
         $this->assertSame('Solan', $application->form_data['city']);
         $this->assertSame('Video Editing', $application->form_data['internship_interest']);
-        $this->assertSame('8000', (string) $application->form_data['expected_stipend']);
-        $this->assertFalse($application->form_data['stipend_open_to_discussion']);
+        $this->assertArrayNotHasKey('expected_stipend', $application->form_data);
+        $this->assertArrayNotHasKey('stipend_open_to_discussion', $application->form_data);
         $this->assertSame('Intermediate', $application->form_data['skill_level']);
         $this->assertSame('Premiere Pro, After Effects, ChatGPT', $application->form_data['software_tools']);
         $this->assertSame('6 months', $application->form_data['internship_duration']);
@@ -152,13 +153,11 @@ class JoinInternshipTest extends TestCase
         $this->assertTrue($application->form_data['declaration_accepted']);
     }
 
-    public function test_internship_application_accepts_other_specifications_open_to_discussion_and_docx_resume(): void
+    public function test_internship_application_accepts_other_specifications_and_docx_resume(): void
     {
         $payload = $this->validPayload([
             'internship_interest' => 'Other (please specify)',
             'internship_other' => '3D Motion & VFX',
-            'expected_stipend' => null,
-            'stipend_open_to_discussion' => '1',
             'joining_availability' => 'Other',
             'joining_other' => 'After final exams on 1st July',
             'portfolio_url' => null,
@@ -175,7 +174,6 @@ class JoinInternshipTest extends TestCase
 
         $this->assertSame('Other: 3D Motion & VFX', $application->position);
         $this->assertSame('3D Motion & VFX', $application->form_data['internship_other']);
-        $this->assertTrue($application->form_data['stipend_open_to_discussion']);
         $this->assertSame('Other: After final exams on 1st July', $application->form_data['joining_timeline_display']);
     }
 
@@ -188,7 +186,6 @@ class JoinInternshipTest extends TestCase
             'email' => 'not-an-email',
             'internship_interest' => 'Other (please specify)',
             'internship_other' => '',
-            'expected_stipend' => '',
             'joining_availability' => 'Other',
             'joining_other' => '',
             'portfolio_url' => 'invalid-url',
@@ -202,7 +199,6 @@ class JoinInternshipTest extends TestCase
             'name',
             'email',
             'internship_other',
-            'expected_stipend',
             'joining_other',
             'portfolio_url',
             'why_join',

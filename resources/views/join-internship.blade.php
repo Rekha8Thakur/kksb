@@ -1,6 +1,6 @@
 <x-frontend-layout>
     @php
-        $step1Fields = ['name', 'phone', 'email', 'city', 'internship_interest', 'internship_other', 'expected_stipend'];
+        $step1Fields = ['name', 'phone', 'email', 'city', 'internship_interest', 'internship_other'];
         $step2Fields = ['skill_level', 'software_tools', 'internship_duration', 'work_onsite_solan', 'joining_availability', 'joining_other', 'resume', 'portfolio_url', 'why_join'];
         $initialStep = 1;
         if ($errors->any()) {
@@ -82,7 +82,6 @@
                       step: {{ $initialStep }},
                       maxStep: 3,
                       internshipInterest: @js(old('internship_interest', '')),
-                      stipendOpenToDiscussion: {{ old('stipend_open_to_discussion') ? 'true' : 'false' }},
                       joiningAvailability: @js(old('joining_availability', '')),
                       whyJoin: @js(old('why_join', '')),
                       resumeName: '',
@@ -372,33 +371,6 @@
                                    placeholder="Specify the internship role you are interested in"
                                    class="w-full bg-[#FAFAFA] border border-gray-200 rounded-xl h-12 px-4 text-sm text-gray-900 focus:border-[#FF6A00] focus:bg-white outline-none transition">
                             @error('internship_other') <p class="text-xs text-red-500 font-semibold">{{ $message }}</p> @enderror
-                        </div>
-
-                        <!-- Expected Monthly Stipend -->
-                        <div class="space-y-2 col-span-1 md:col-span-2">
-                            <label for="expected_stipend" class="text-xs font-bold text-gray-700 uppercase tracking-wide block">
-                                Expected Monthly Stipend (₹) <span class="text-red-500" x-show="!stipendOpenToDiscussion">*</span>
-                            </label>
-                            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                                <div class="relative flex-1">
-                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-gray-500 pointer-events-none">₹</span>
-                                    <input type="number" id="expected_stipend" name="expected_stipend"
-                                           min="0" step="1"
-                                           :required="!stipendOpenToDiscussion"
-                                           value="{{ old('expected_stipend') }}"
-                                           placeholder="e.g. 8000"
-                                           class="w-full bg-[#FAFAFA] border border-gray-200 rounded-xl h-12 pl-9 pr-24 text-sm text-gray-900 focus:border-[#FF6A00] focus:bg-white outline-none transition">
-                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-400 pointer-events-none">per month</span>
-                                </div>
-
-                                <label for="stipend_open_to_discussion" class="flex items-center space-x-3 bg-[#FAFAFA] hover:bg-gray-50 border border-gray-200 rounded-xl px-4 h-12 cursor-pointer flex-shrink-0">
-                                    <input type="checkbox" id="stipend_open_to_discussion" name="stipend_open_to_discussion" value="1"
-                                           x-model="stipendOpenToDiscussion"
-                                           class="rounded text-[#FF6A00] focus:ring-[#FF6A00]">
-                                    <span class="text-sm font-medium text-gray-800 whitespace-nowrap">Open to discussion</span>
-                                </label>
-                            </div>
-                            @error('expected_stipend') <p class="text-xs text-red-500 font-semibold">{{ $message }}</p> @enderror
                         </div>
                     </div>
 

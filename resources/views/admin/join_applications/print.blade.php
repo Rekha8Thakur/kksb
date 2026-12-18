@@ -363,6 +363,7 @@
                         <div class="field-label">Current City / Location</div>
                         <div class="field-value">{{ $application->form_data['city'] ?? 'N/A' }}</div>
                     </div>
+                    @if(isset($application->form_data['expected_stipend']) || !empty($application->form_data['stipend_open_to_discussion']))
                     <div class="field">
                         <div class="field-label">Expected Monthly Stipend (₹)</div>
                         <div class="field-value">
@@ -375,6 +376,7 @@
                             @endif
                         </div>
                     </div>
+                    @endif
                     <div class="field">
                         <div class="field-label">Current Skill Level</div>
                         <div class="field-value">{{ $application->form_data['skill_level'] ?? 'N/A' }}</div>
